@@ -1,0 +1,550 @@
+﻿<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>યજ્ઞેશ રિધ્ધી શુભ વિવાહ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Farsan&family=Hind+Vadodara:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--paper:#f8f2e7;--sand:#ecc9aa;--sand2:#d9a887;--sand3:#c48b6c;--gold:#a8741a;--ink:#6b1626;--soft:#8a4a52;--leaf:#5e8c4a}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:#efd9c4;color:var(--ink);font:16px/1.6 "Hind Vadodara","Nirmala UI","Shruti",sans-serif;display:grid;place-items:center;overflow:hidden;padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0)}
+.stage{--w:min(100vw,calc(100dvh * 9 / 16),460px);width:var(--w);height:calc(var(--w) * 16 / 9);position:relative;container-type:inline-size;background:var(--paper);overflow:hidden;box-shadow:0 20px 60px rgba(90,40,20,.35);border-radius:min(3cqw,14px);user-select:none;-webkit-user-select:none}
+.layer{position:absolute;inset:0;width:100%;height:100%}
+.bars{position:absolute;top:2.2cqw;left:4cqw;right:4cqw;display:flex;gap:1.2cqw;z-index:6}
+.bars i{flex:1;height:.9cqw;border-radius:9px;background:rgba(120,60,40,.25);overflow:hidden}
+.bars i b{display:block;height:100%;width:0;background:var(--gold);transition:width .3s}
+.bars i.on b{width:100%}
+.song{position:absolute;top:5.5cqw;right:4cqw;z-index:6;display:flex;align-items:center;gap:1.4cqw;height:9cqw;min-height:36px;padding:0 3cqw 0 2cqw;border-radius:99px;background:rgba(248,242,231,.92);border:1.5px solid var(--gold);color:var(--ink);text-decoration:none;font-weight:600;font-size:3.4cqw}
+.song svg{width:5cqw;height:5cqw;color:var(--gold)}
+.scene{position:absolute;left:16cqw;right:16cqw;top:41cqw;bottom:42cqw;display:flex;flex-direction:column;align-items:center;text-align:center;opacity:0;visibility:hidden;transition:opacity .7s,visibility .7s,transform .7s cubic-bezier(.25,.8,.3,1);z-index:4}
+.scene.on{opacity:1;visibility:visible}
+.scene>*{opacity:0;transform:translateY(3cqw);transition:opacity .6s,transform .6s cubic-bezier(.25,.8,.3,1)}
+.scene.on>*{opacity:1;transform:none;transition-delay:calc(.15s + var(--i,0) * .09s)}
+.pp{position:absolute;top:5.5cqw;left:4cqw;z-index:6;width:9cqw;height:9cqw;min-width:36px;min-height:36px;border-radius:50%;border:1.5px solid var(--gold);background:rgba(248,242,231,.92);color:var(--gold);display:grid;place-items:center;cursor:pointer;padding:0}
+.pp svg{width:55%;height:55%}
+.pp:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.scene.scroll{overflow-y:auto;justify-content:flex-start;padding:2cqw 1cqw 6cqw;-webkit-mask:linear-gradient(transparent,#000 4%,#000 92%,transparent);mask:linear-gradient(transparent,#000 4%,#000 92%,transparent);scrollbar-width:thin;scrollbar-color:var(--sand2) transparent}
+.scene.mid{justify-content:center}
+.scene.low{top:27cqw;bottom:72cqw}
+.scene h2{font:400 9cqw/1.15 Farsan,"Hind Vadodara",serif;color:var(--gold);margin:1cqw 0 2cqw}
+.scene h3{font:700 4.6cqw/1.4 "Hind Vadodara",sans-serif;color:var(--gold);margin:3.5cqw 0 1cqw}
+.scene p{margin:0 0 2cqw;font-size:3.9cqw;line-height:1.65}
+.scene .lead{font-weight:700}
+.scene .s{font-size:3.5cqw;color:var(--soft)}
+.ic{width:1.2em;height:1.2em;vertical-align:-.25em;color:var(--gold)}
+.big .ic{width:12cqw;height:12cqw;display:block;margin:0 auto 1cqw}
+.names{font:400 14cqw/1.05 Farsan,"Hind Vadodara",serif;color:var(--gold);margin:1cqw 0}
+.amp{font:400 7cqw/1 Farsan,serif;color:var(--soft);display:block;margin:1cqw 0}
+.tag{font-size:3.6cqw;letter-spacing:.02em;color:var(--soft);font-weight:600}
+.ev{width:100%;padding:2.4cqw 0;border-bottom:1px solid rgba(168,116,26,.3)}
+.ev:last-child{border:0}
+.ev b{display:block;font-size:4.6cqw;color:var(--ink)}
+.ev span{display:block;font-size:3.6cqw}
+.ev em{display:block;font-style:normal;font-size:3.4cqw;color:var(--soft)}
+.pair{width:100%;padding:1.2cqw 0;font-size:3.6cqw;line-height:1.5}
+.pair span{display:block;color:var(--soft)}
+.kids{display:flex;flex-wrap:wrap;justify-content:center;gap:1.6cqw;margin-top:2cqw}
+.kids span{border:1px solid var(--sand2);border-radius:99px;padding:.2cqw 3cqw;font-size:3.6cqw;font-weight:600;background:rgba(255,255,255,.5)}
+.blank{display:inline-block;width:40cqw;border-bottom:1px solid var(--ink);height:1em}
+.count{display:flex;gap:2cqw;justify-content:center;margin:2cqw 0}
+.count div{background:rgba(255,255,255,.6);border:1px solid var(--sand2);border-radius:2cqw;padding:1.4cqw 2cqw;min-width:14cqw}
+.count b{display:block;font-size:5.6cqw;line-height:1.2}
+.count small{font-size:2.9cqw;color:var(--soft)}
+.btn{font:600 3.6cqw/1 "Hind Vadodara",sans-serif;min-height:40px;padding:0 4cqw;border-radius:99px;border:1.5px solid var(--gold);background:rgba(255,255,255,.7);color:var(--ink);cursor:pointer;margin:1cqw 0 2cqw}
+.tel{color:var(--ink);font-weight:700}
+.nav{position:absolute;bottom:3cqw;z-index:6;width:11cqw;height:11cqw;min-width:44px;min-height:44px;border-radius:50%;border:1.5px solid var(--gold);background:rgba(248,242,231,.92);color:var(--gold);font-size:6cqw;line-height:1;cursor:pointer;display:grid;place-items:center}
+.nav.prev{left:4cqw}.nav.next{right:4cqw}
+.nav:disabled{opacity:.35}
+.hint{position:absolute;bottom:5cqw;left:50%;transform:translateX(-50%);white-space:nowrap;z-index:6;margin:0;font-size:3.4cqw;font-weight:600;color:var(--ink);background:rgba(248,242,231,.92);border:1px solid var(--gold);border-radius:99px;padding:1.2cqw 3.6cqw;pointer-events:none;transition:opacity .4s}
+.nav:focus-visible,.btn:focus-visible,.song:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.bf{position:absolute;left:0;top:0;width:5.2cqw;height:5.2cqw;z-index:3;color:#c2607a;transition:transform 3.2s cubic-bezier(.4,.1,.3,1),opacity 1s;will-change:transform}
+.bf svg{width:100%;height:100%;display:block;animation:flap .22s ease-in-out infinite alternate}
+@keyframes flap{to{transform:scaleX(.25)}}
+.couple{position:absolute;bottom:16cqw;left:50%;width:46cqw;margin-left:-23cqw;z-index:3;transform:translateX(90cqw);transition:transform 4s cubic-bezier(.3,.1,.3,1),opacity .6s}
+.couple.in{transform:translateX(0)}
+.couple svg{width:100%;display:block;animation:bob .5s ease-in-out infinite alternate}
+.couple.in svg{animation:bob .5s ease-in-out 8 alternate}
+@keyframes bob{to{transform:translateY(-.8cqw)}}
+.couple.hide{opacity:0}
+@media(prefers-reduced-motion:reduce){.bf,.couple,.scene,.scene>*{transition:none!important}.bf svg,.couple svg{animation:none}}
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <!-- paper and arch -->
+  <svg class="layer" viewBox="0 0 360 640" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 .55 0 0 0 0 .42 0 0 0 0 .3 0 0 0 .07 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+      <linearGradient id="sandg" x1="0" x2="1"><stop offset="0" stop-color="#e3b897"/><stop offset=".5" stop-color="#f0d0b4"/><stop offset="1" stop-color="#e3b897"/></linearGradient>
+      <pattern id="jali" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r="2.2" fill="none" stroke="#c99677" stroke-width=".8"/></pattern>
+    </defs>
+    <rect width="360" height="640" fill="#f8f2e7"/>
+    <rect width="360" height="640" fill="#f8f2e7" filter="url(#grain)"/>
+    <!-- arch wall with cusped opening -->
+    <path fill="url(#sandg)" fill-rule="evenodd" d="M0 0H360V640H0Z M44 640V262 A22 22 0 0 1 52 218 A24 24 0 0 1 74 178 A26 26 0 0 1 106 146 A26 26 0 0 1 142 124 A24 24 0 0 1 180 112 A24 24 0 0 1 218 124 A26 26 0 0 1 254 146 A26 26 0 0 1 286 178 A24 24 0 0 1 308 218 A22 22 0 0 1 316 262 V640Z"/>
+    <path fill="none" stroke="#c48b6c" stroke-width="2.4" d="M44 640V262 A22 22 0 0 1 52 218 A24 24 0 0 1 74 178 A26 26 0 0 1 106 146 A26 26 0 0 1 142 124 A24 24 0 0 1 180 112 A24 24 0 0 1 218 124 A26 26 0 0 1 254 146 A26 26 0 0 1 286 178 A24 24 0 0 1 308 218 A22 22 0 0 1 316 262 V640"/>
+    <path fill="none" stroke="#f6dcc6" stroke-width="1.4" transform="translate(180 360) scale(1.06 1.04) translate(-180 -360)" d="M44 640V262 A22 22 0 0 1 52 218 A24 24 0 0 1 74 178 A26 26 0 0 1 106 146 A26 26 0 0 1 142 124 A24 24 0 0 1 180 112 A24 24 0 0 1 218 124 A26 26 0 0 1 254 146 A26 26 0 0 1 286 178 A24 24 0 0 1 308 218 A22 22 0 0 1 316 262 V640"/>
+    <!-- carved band at the top -->
+    <rect x="0" y="40" width="360" height="22" fill="url(#jali)" opacity=".7"/>
+    <path d="M0 40H360M0 62H360" stroke="#c48b6c" stroke-width="1.5"/>
+    <path d="M150 88 Q180 64 210 88 Q180 80 150 88Z" fill="#d9a887"/>
+    <circle cx="180" cy="80" r="5" fill="none" stroke="#c48b6c" stroke-width="1.4"/>
+    <!-- pillars -->
+    <g fill="#e6bd9d" stroke="#c48b6c" stroke-width="1.2">
+      <rect x="10" y="300" width="26" height="340"/><rect x="324" y="300" width="26" height="340"/>
+      <rect x="6" y="290" width="34" height="12" rx="2"/><rect x="320" y="290" width="34" height="12" rx="2"/>
+    </g>
+    <path d="M17 310V630M29 310V630M331 310V630M343 310V630" stroke="#d4a080" stroke-width="1"/>
+  </svg>
+
+  <!-- garden, drawn above the arch base -->
+  <svg class="layer" viewBox="0 0 360 640" preserveAspectRatio="none" aria-hidden="true" style="z-index:2;pointer-events:none">
+    <!-- cypress trees -->
+    <g fill="#4f7d3f"><path d="M70 560C55 500 58 430 74 380 90 430 92 500 78 560Z"/><path d="M290 560C276 500 278 430 294 380 310 430 312 500 298 560Z"/></g>
+    <g fill="#6a9a55"><path d="M74 556C66 505 68 450 74 410 80 450 82 505 76 556Z"/><path d="M294 556C286 505 288 450 294 410 300 450 302 505 296 556Z"/></g>
+    <!-- flowering shrubs on the pillars -->
+    <g fill="#d98aa6"><circle cx="40" cy="400" r="4"/><circle cx="48" cy="412" r="3.5"/><circle cx="36" cy="420" r="3"/><circle cx="46" cy="430" r="4"/><circle cx="38" cy="444" r="3.5"/><circle cx="320" cy="404" r="4"/><circle cx="312" cy="416" r="3.5"/><circle cx="324" cy="426" r="3"/><circle cx="314" cy="436" r="4"/><circle cx="322" cy="448" r="3.5"/></g>
+    <g fill="#c06a8a"><circle cx="44" cy="404" r="2"/><circle cx="40" cy="436" r="2"/><circle cx="316" cy="410" r="2"/><circle cx="320" cy="440" r="2"/></g>
+    <!-- back hedge -->
+    <g fill="#7ba65c"><circle cx="110" cy="548" r="22"/><circle cx="150" cy="540" r="26"/><circle cx="196" cy="544" r="24"/><circle cx="240" cy="540" r="26"/><circle cx="276" cy="550" r="20"/></g>
+    <g fill="#8fb86c"><circle cx="140" cy="532" r="10"/><circle cx="230" cy="530" r="11"/><circle cx="190" cy="534" r="8"/></g>
+    <!-- balustrade -->
+    <rect x="30" y="556" width="300" height="7" fill="#f1dcc8" stroke="#c9a084" stroke-width="1"/>
+    <g fill="#f4e4d4" stroke="#c9a084" stroke-width=".9" id="balusters"></g>
+    <rect x="30" y="596" width="300" height="8" fill="#ead2bc" stroke="#c9a084" stroke-width="1"/>
+    <!-- front bushes -->
+    <g fill="#4f7d3f"><ellipse cx="40" cy="626" rx="50" ry="24"/><ellipse cx="320" cy="626" rx="50" ry="24"/><ellipse cx="180" cy="634" rx="120" ry="14"/></g>
+    <g fill="#6a9a55"><ellipse cx="60" cy="616" rx="26" ry="14"/><ellipse cx="300" cy="616" rx="26" ry="14"/></g>
+  </svg>
+
+  <!-- couple -->
+  <div class="couple" id="couple" aria-hidden="true">
+    <svg viewBox="0 0 140 190">
+      <!-- bride -->
+      <path d="M46 20c-9 0-14 7-13 16 1 10 4 22 2 34l8-2c-1-12 4-20 4-30z" fill="#2b1a14"/>
+      <ellipse cx="48" cy="27" rx="9" ry="10.5" fill="#e3b48f"/>
+      <path d="M39 24c2-8 9-12 16-8-2 3-8 6-16 8z" fill="#2b1a14"/>
+      <circle cx="56" cy="30" r="1.3" fill="#c9a24a"/>
+      <path d="M44 37h8l1 6h-10z" fill="#e3b48f"/>
+      <path d="M38 44c3-3 17-3 20 0l2 22H37z" fill="#efdcc6"/>
+      <path d="M38 64C30 110 22 150 14 182h76C84 150 70 110 60 64z" fill="#f3e6d6"/>
+      <path d="M20 168h66M17 176h71" stroke="#c9a24a" stroke-width="2"/>
+      <path d="M30 110C46 104 62 112 76 104" stroke="#e6cfb2" stroke-width="1.2" fill="none"/>
+      <path d="M58 46C66 60 72 90 66 126c-4 14-10 26-14 32" fill="none" stroke="#e8c9a6" stroke-width="7" stroke-linecap="round" opacity=".75"/>
+      <path d="M57 50l12 26 6 2" fill="none" stroke="#e3b48f" stroke-width="4" stroke-linecap="round"/>
+      <!-- groom -->
+      <ellipse cx="96" cy="22" rx="9" ry="10.5" fill="#d9a57d"/>
+      <path d="M86 20c0-9 7-13 13-11 6 1 8 6 7 11-4-4-12-5-20 0z" fill="#1f1410"/>
+      <path d="M88 26c1 7 4 10 8 10s7-3 8-10c-1 4-4 6-8 6s-7-2-8-6z" fill="#1f1410"/>
+      <path d="M92 33h8l1 5h-10z" fill="#d9a57d"/>
+      <path d="M84 40c4-4 20-4 24 0l3 82H81z" fill="#1d1b1f"/>
+      <path d="M96 40v82" stroke="#3a363d" stroke-width="1"/>
+      <g fill="#c9a24a"><circle cx="96" cy="50" r="1"/><circle cx="96" cy="60" r="1"/><circle cx="96" cy="70" r="1"/></g>
+      <path d="M84 120l-4 62h10l6-56M108 120l4 62h-10l-6-56" fill="#2a272c"/>
+      <path d="M78 182h12M100 182h14" stroke="#120f12" stroke-width="3" stroke-linecap="round"/>
+      <path d="M86 46c-6 12-10 22-13 30" stroke="#1d1b1f" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="73" cy="77" r="3.2" fill="#d9a57d"/>
+      <path d="M108 46c3 14 4 26 3 38" stroke="#1d1b1f" stroke-width="6" stroke-linecap="round"/>
+    </svg>
+  </div>
+
+  <div class="bars" id="bars"></div>
+  <button class="pp" id="pp" type="button" aria-pressed="true" aria-label="થોભાવો"><svg id="pp-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg id="pp-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="display:none"><path d="M8 5v14l11-7z"/></svg></button>
+  <a class="song" id="song" href="https://www.youtube.com/results?search_query=%E0%AA%AE%E0%AA%B9%E0%AB%87%E0%AA%82%E0%AA%A6%E0%AB%80+%E0%AA%A4%E0%AB%87+%E0%AA%B5%E0%AA%BE%E0%AA%B5%E0%AB%80+%E0%AA%AE%E0%AA%BE%E0%AA%B3%E0%AA%B5%E0%AB%87+%E0%AA%B2%E0%AA%97%E0%AB%8D%E0%AA%A8+%E0%AA%97%E0%AB%80%E0%AA%A4" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3" fill="currentColor"/><circle cx="17" cy="16" r="3" fill="currentColor"/></svg>
+    ગીત સાંભળો
+  </a>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-trishul" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5v19M6 4.5c0 4.5 2.6 6.8 6 6.8s6-2.3 6-6.8M10.4 5 12 2.5 13.6 5M4.8 6.2 6 4.5l1.3 1.6M16.7 6.1 18 4.5l1.2 1.7M9.5 21.5h5M10 14.5h4"/></symbol>
+    <symbol id="i-om" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" stroke-width="1.4"/><text x="12" y="16.6" text-anchor="middle" font-size="13" fill="currentColor" font-family="Nirmala UI, Mangal, Noto Sans Devanagari, sans-serif">ॐ</text></symbol>
+    <symbol id="i-diya" viewBox="0 0 24 24"><path d="M12 3.5c-2.2 3-2.3 5.4 0 7.4 2.3-2 2.2-4.4 0-7.4z" fill="currentColor"/><path d="M2.5 13.5h19c-.6 3.6-4.4 6-9.5 6s-8.9-2.4-9.5-6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 21.5h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-lotus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 18.5c-3-3-3-8.5 0-13 3 4.5 3 10 0 13z"/><path d="M12 18.5c-4.5 0-7.6-3-8.5-7.5 4.4 0 7.4 2.4 8.5 7.5z"/><path d="M12 18.5c4.5 0 7.6-3 8.5-7.5-4.4 0-7.4 2.4-8.5 7.5z"/><path d="M5 21h14" stroke-linecap="round"/></symbol>
+    <symbol id="i-chakra" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.2"/><path d="M12 3v6.8M12 14.2V21M3 12h6.8M14.2 12H21M5.6 5.6l4.8 4.8M13.6 13.6l4.8 4.8M18.4 5.6l-4.8 4.8M10.4 13.6l-4.8 4.8"/></symbol>
+    <symbol id="i-damaru" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M6 3h12l-6 9 6 9H6l6-9z"/><path d="M12 12 5 15.5M12 12l7 3.5" stroke-linecap="round"/><circle cx="4.6" cy="16" r="1.2" fill="currentColor"/><circle cx="19.4" cy="16" r="1.2" fill="currentColor"/></symbol>
+    <symbol id="i-kalash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><circle cx="12" cy="4.6" r="2.4" fill="currentColor"/><path d="M12 9.5C10.4 7 8.4 6.2 5.8 6.4c1 2.1 3.2 3.2 6.2 3.1zM12 9.5c1.6-2.5 3.6-3.3 6.2-3.1-1 2.1-3.2 3.2-6.2 3.1z"/><path d="M8 10.5h8M7 12.5h10c0 5-2.2 9-5 9s-5-4-5-9z"/></symbol>
+  </svg>
+
+  <!-- 0: intro -->
+  <section class="scene mid low big">
+    <svg class="ic"><use href="#i-om"/></svg>
+    <p class="tag">॥ શ્રી ગણેશાય નમઃ ॥</p>
+    <p class="tag">શુભ વિવાહ</p>
+    <div class="names">યજ્ઞેશ<span class="amp">અને</span>રિધ્ધી</div>
+    <p class="tag">ગુરુવાર, તા. ૧૧-૩-૨૦૨૭</p>
+  </section>
+
+  <!-- 1: blessings -->
+  <section class="scene scroll">
+    <p class="lead"><svg class="ic"><use href="#i-trishul"/></svg> ॥ જય શ્રી ચામુંડા માતાજી ॥</p>
+    <p class="lead"><svg class="ic"><use href="#i-om"/></svg> ॥ જય શ્રી ગણેશાય નમઃ ॥</p>
+    <p class="lead"><svg class="ic"><use href="#i-diya"/></svg> ॥ જય શ્રી સુરાપુરા નરસિ બાપા ॥</p>
+    <h3><svg class="ic"><use href="#i-kalash"/></svg> ॥ શ્રી ॥</h3>
+    <p class="lead">રિદ્ધિ સિદ્ધિ સહિત પધારજો ગૌરીનંદન <span style="white-space:nowrap">ગણેશ <svg class="ic"><use href="#i-om"/></svg>,</span><br>સહકુટુંબ સહિત પધારજો બ્રહ્મા <svg class="ic"><use href="#i-lotus"/></svg>, <span style="white-space:nowrap">વિષ્ણુ <svg class="ic"><use href="#i-chakra"/></svg></span> અને <span style="white-space:nowrap">મહેશ <svg class="ic"><use href="#i-damaru"/></svg>.</span></p>
+    <p class="lead">રાખી તુજમાં પૂરો વિશ્વાસ શુભ કાર્ય આરંભું છું,<br>પાર પાડજો શ્રી ચામુંડા <svg class="ic"><use href="#i-trishul"/></svg> એવું તમને પ્રાર્થું છું.</p>
+  </section>
+
+  <!-- 2: letter -->
+  <section class="scene scroll">
+    <p style="align-self:flex-start">સ્નેહી શ્રી <span class="blank"></span></p>
+    <p>જગતનું પરમ સત્ય છે સંસાર, સંસારનું પરમ સત્ય છે સોળ સંસ્કાર. આ સોળ સંસ્કારમાંનો એક સંસ્કાર એટલે <b>"વિવાહ"</b>. આ વિવાહરૂપી યજ્ઞમાં આપનું સપરિવાર આગમન થાય એ જ યાચના સાથે, અવિરત અમીયલ દ્રષ્ટિવાળા શ્રી ચામુંડા માતાજી <svg class="ic"><use href="#i-trishul"/></svg>ની અસીમ કૃપાથી, મુ. માંગરોળ હાલ (બોરીવલી) નિવાસી <b>અ.સૌ. ઈલાબેન તથા શ્રી વજુભાઈ ખીમજીભાઈ ચુડાસમાના લાડકવાયા સુપુત્ર</b></p>
+    <h2>ચિ. યજ્ઞેશ</h2>
+    <p class="s">ના શુભ વિવાહ</p>
+    <h2>ચિ. રિધ્ધી</h2>
+    <p>ગામ – દેશિંગા હાલ બોરીવલી નિવાસી <b>અ.સૌ. મીનાક્ષીબેન સુભાષભાઈ મકવાણાની સુપુત્રી</b> સાથે સંવત ૨૦૮૩ ફાગણ સુદ ૩ ને ગુરુવાર <span style="white-space:nowrap">તા. ૧૧-૩-૨૦૨૭ના</span> શુભ દિવસે નીરધારેલ છે. તો આપણી સંસ્કૃતિની આ ગૌરવરૂપી ક્ષણોને મહેકાવવા, આશીર્વાદ આપવા તથા વાત્સલ્ય વ્યક્ત કરવા સહકુટુંબ પધારશોજી,</p>
+    <p class="lead">એવું ચુડાસમા પરિવારનું અંતરથી આમંત્રણ છે.</p>
+  </section>
+
+  <!-- 3: events -->
+  <section class="scene scroll">
+    <h2>॥ રૂડા અવસરો ॥</h2>
+    <div id="events" style="width:100%"></div>
+  </section>
+
+  <!-- 4: lunch and family groups -->
+  <section class="scene scroll">
+    <h3 style="margin-top:0">સ્વરુચિ ભોજન</h3>
+    <p>ચિ. યજ્ઞેશના શુભ લગ્ન પ્રસંગે યોજાયેલ ભોજન સમારંભમાં તા. ૧૧-૩-૨૦૨૭ ને ગુરુવાર બપોરે ૧૨-૦૦ કલાકે આપશ્રી, બંને, સહકુટુંબ ------ પધારવા અમારું ભાવભર્યું આમંત્રણ છે.</p>
+    <h3>॥ દર્શનના અભિલાષી ॥</h3>
+    <p>કુ. માનસીબેન જીતુભાઈ ચુડાસમા<br>ચિ. દર્શ જીતુભાઈ ચુડાસમા</p>
+    <h3>॥ જમાઈ પક્ષ ॥</h3>
+    <p>અ.સૌ. એકતાબેન ગૌતમકુમાર સોલંકી<br>અ.સૌ. કોમલબેન નીતિનકુમાર દેશમુખ<br>અ.સૌ. દીપિકાબેન ધવલકુમાર ગોહેલ</p>
+    <h3>॥ બેન-બનેવી પક્ષ ॥</h3>
+    <p>અ.સૌ. સવિતાબેન નટવરલાલ ચૌહાણ</p>
+    <h3>॥ મોસાળ પક્ષ ॥</h3>
+    <div id="mosal" style="width:100%"></div>
+  </section>
+
+  <!-- 5: family list -->
+  <section class="scene scroll">
+    <h2>લી. સ્નેહાધીન</h2>
+    <div id="fam1" style="width:100%"></div>
+    <h2 style="margin-top:4cqw">લી. સ્નેહાધીન</h2>
+    <div id="fam2" style="width:100%"></div>
+  </section>
+
+  <!-- 6: tahuko -->
+  <section class="scene mid">
+    <h2>ટહુકો</h2>
+    <p class="lead">અવસર છે આનંદનો, વખત છે વિવાહનો,<br>પ્રસંગ છે મિલનનો, સમય છે આનંદ લૂંટવાનો,<br>તો આપ સર્વે આવજો હો ----<br>અમે તમારી રાહ જોઈ રહ્યા છીએ ----</p>
+    <div class="kids"><span>હરિત</span><span>ધારિણી</span><span>સિયા</span><span>ક્રિશ</span><span>રિઝવી</span><span>દર્શ</span><span>શિવાંશ</span><span>પ્રિશા</span></div>
+  </section>
+
+  <!-- 7: venue -->
+  <section class="scene scroll">
+    <h3 style="margin-top:0">॥ શુભ લગ્ન સ્થળ ॥</h3>
+    <p>પ્રેરણાધામ લાલગેબી આશ્રમ,<br>ભવનાથ તળેટી, જુનાગઢ</p>
+    <button class="btn" id="copy-venue" type="button">સરનામું નકલ કરો</button>
+    <h3>॥ નિવાસ સ્થાન ॥</h3>
+    <p>શ્રી વજુભાઈ ખીમજીભાઈ ચુડાસમા<br>૭, સાગર નિવાસ, કાર્ટર રોડ નં. ૫,<br>બોરીવલી (ઈસ્ટ), મુંબઈ – ૪૦૦૦૬૬<br>મો. <a class="tel" href="tel:+919867447979">૯૮૬૭૪૪૭૯૭૯</a></p>
+    <button class="btn" id="copy-home" type="button">સરનામું નકલ કરો</button>
+    <h3>હસ્તમેળાપને બાકી</h3>
+    <div class="count">
+      <div><b id="cd-d">૦</b><small>દિવસ</small></div>
+      <div><b id="cd-h">૦</b><small>કલાક</small></div>
+      <div><b id="cd-m">૦</b><small>મિનિટ</small></div>
+      <div><b id="cd-s">૦</b><small>સેકન્ડ</small></div>
+    </div>
+  </section>
+
+  <button class="nav prev" id="prev" type="button" aria-label="પાછળ">‹</button>
+  <button class="nav next" id="next" type="button" aria-label="આગળ">›</button>
+  <p class="hint" id="hint">આપોઆપ ચાલશે · જાતે પણ આગળ-પાછળ કરી શકો</p>
+</div>
+
+<script>
+{
+  const G = s => String(s).replace(/\d/g, d => '૦૧૨૩૪૫૬૭૮૯'[d]);
+  const $ = id => document.getElementById(id);
+  const stage = $('stage');
+
+  // balusters
+  $('balusters').innerHTML = Array.from({length: 21}, (_, i) =>
+    `<path d="M${36 + i * 14} 563h6v3c-2 2-2 4 0 6v12c-2 2-2 4 0 6v6h-6v-6c2-2 2-4 0-6v-12c2-2 2-4 0-6z"/>`).join('');
+
+  const events = [
+    {n:'સાંજીના ગીતો', d:'ફાગણ સુદ ૧ ને મંગળવાર તા. ૯-૩-૨૦૨૭', t:'સાંજે ૬-૦૦ કલાકે', w:'(પહેરવેશ – બાંધણી)'},
+    {n:'મંડપ મુહૂર્ત', d:'ફાગણ સુદ ૨ ને બુધવાર તા. ૧૦-૩-૨૦૨૭', t:'સવારે શુભ મુહૂર્તે', w:'(પહેરવેશ – પટોળા)'},
+    {n:'રૂડા મામેરા', d:'ફાગણ સુદ ૨ ને બુધવાર તા. ૧૦-૩-૨૦૨૭', t:'સવારે ૧૧-૦૦ કલાકે', w:''},
+    {n:'પીઠીનો આનંદ', d:'ફાગણ સુદ ૨ ને બુધવાર તા. ૧૦-૩-૨૦૨૭', t:'સાંજે ૪-૦૦ કલાકે', w:'(પહેરવેશ – પીળો ડ્રેસ અથવા સાડી)'},
+    {n:'દાંડિયા રાસ', d:'ફાગણ સુદ ૨ ને બુધવાર તા. ૧૦-૩-૨૦૨૭', t:'રાત્રે ૭-૦૦ કલાકે', w:'(પહેરવેશ – ચણિયાચોળી)'},
+    {n:'હસ્તમેળાપ', d:'ફાગણ સુદ ૩ ને ગુરુવાર તા. ૧૧-૩-૨૦૨૭', t:'બપોરે ૧૨-૪૯ કલાકે', w:''}
+  ];
+  $('events').innerHTML = events.map(e =>
+    `<div class="ev"><b>${e.n}</b><span>${e.d}</span><span>${e.t}</span>${e.w ? `<em>${e.w}</em>` : ''}</div>`).join('');
+
+  const pairs = list => list.map(([h, w]) =>
+    `<div class="pair">${h}${w === '-' ? '<span>-</span>' : `<span>${w}</span>`}</div>`).join('');
+  $('mosal').innerHTML = pairs([
+    ['(૧) શ્રી રમેશભાઈ ત્રિકમભાઈ વાઢેર', 'અ.સૌ. રેણુકાબેન રમેશભાઈ વાઢેર'],
+    ['(૨) શ્રી જીતુભાઈ ત્રિકમભાઈ વાઢેર', 'અ.સૌ. ગીતાબેન જીતુભાઈ વાઢેર']
+  ]);
+  $('fam1').innerHTML = pairs([
+    ['સ્વ. ભાણજીભાઈ મુળજીભાઈ ચુડાસમા', 'સ્વ. ગોમતીબેન ભાણજીભાઈ ચુડાસમા'],
+    ['સ્વ. ઠાકરશીભાઈ ભાણજીભાઈ ચુડાસમા', 'સ્વ. સાકરબેન ઠાકરશીભાઈ ચુડાસમા'],
+    ['સ્વ. ખીમજીભાઈ ભાણજીભાઈ ચુડાસમા', 'ગં.સ્વ. કાંતાબેન ખીમજીભાઈ ચુડાસમા'],
+    ['સ્વ. કાનજીભાઈ ભાણજીભાઈ ચુડાસમા', 'સ્વ. ઉજમબેન કાનજીભાઈ ચુડાસમા'],
+    ['સ્વ. મગનભાઈ ભાણજીભાઈ ચુડાસમા', 'સ્વ. લાભુબેન મગનભાઈ ચુડાસમા'],
+    ['શ્રી. ગોવિંદભાઈ ભાણજીભાઈ ચુડાસમા', 'અ.સૌ. હંસાબેન ગોવિંદભાઈ ચુડાસમા']
+  ]);
+  $('fam2').innerHTML = pairs([
+    ['શ્રી. પ્રવીણભાઈ ઠાકરશીભાઈ ચુડાસમા', 'અ.સૌ. સુમનબેન પ્રવીણભાઈ ચુડાસમા'],
+    ['શ્રી. વજુભાઈ ખીમજીભાઈ ચુડાસમા', 'અ.સૌ. ઈલાબેન વજુભાઈ ચુડાસમા'],
+    ['સ્વ. પ્રભુદાસ ઠાકરશીભાઈ ચુડાસમા', '-'],
+    ['શ્રી. દિનેશભાઈ મગનભાઈ ચુડાસમા', 'અ.સૌ. મનીષાબેન દિનેશભાઈ ચુડાસમા'],
+    ['શ્રી. પીયૂષભાઈ મગનભાઈ ચુડાસમા', 'અ.સૌ. પૂનમબેન પીયૂષભાઈ ચુડાસમા'],
+    ['શ્રી. જીતુભાઈ ખીમજીભાઈ ચુડાસમા', 'અ.સૌ. હર્ષાબેન જીતુભાઈ ચુડાસમા'],
+    ['શ્રી. પરેશભાઈ કાનજીભાઈ ચુડાસમા', 'અ.સૌ. નયનાબેન પરેશભાઈ ચુડાસમા'],
+    ['શ્રી. પ્રદીપભાઈ ગોવિંદભાઈ ચુડાસમા', 'અ.સૌ. સોનલબેન પ્રદીપભાઈ ચુડાસમા'],
+    ['શ્રી. રોહિતભાઈ ગોવિંદભાઈ ચુડાસમા', 'અ.સૌ. પૂર્વીબેન રોહિતભાઈ ચુડાસમા'],
+    ['શ્રી. રાહુલભાઈ નટવરલાલ ચૌહાણ', 'અ.સૌ. પૂનમબેન રાહુલભાઈ ચૌહાણ']
+  ]);
+
+  // countdown
+  const target = Date.parse('2027-03-11T12:49:00+05:30');
+  const cd = ['cd-d', 'cd-h', 'cd-m', 'cd-s'].map($);
+  const tick = () => {
+    const s = Math.max(0, Math.floor((target - Date.now()) / 1000));
+    [Math.floor(s / 86400), Math.floor(s % 86400 / 3600), Math.floor(s % 3600 / 60), s % 60]
+      .forEach((v, i) => { cd[i].textContent = G(v); });
+  };
+  tick();
+  setInterval(tick, 1000);
+
+  // butterflies that gather into a heart, then fly away
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const N = 34;
+  const bfSvg = '<svg viewBox="0 0 20 16"><path d="M10 8C7 1 1 0 1 5c0 4 5 5 9 3zM10 8c3-7 9-8 9-3 0 4-5 5-9 3zM10 8c-3 3-6 7-3 7 2 0 3-3 3-7zM10 8c3 3 6 7 3 7-2 0-3-3-3-7z" fill="currentColor"/></svg>';
+  const bfs = Array.from({length: N}, () => {
+    const el = document.createElement('div');
+    el.className = 'bf';
+    el.innerHTML = bfSvg;
+    stage.appendChild(el);
+    return el;
+  });
+  const place = (el, xPct, yPct, rot) => {
+    const w = stage.clientWidth, h = stage.clientHeight;
+    el.style.transform = `translate(${xPct * w / 100}px, ${yPct * h / 100}px) rotate(${rot}deg)`;
+  };
+  let flockTimers = [];
+  const flock = () => {
+    flockTimers.forEach(clearTimeout);
+    flockTimers = [];
+    bfs.forEach((el, i) => {
+      el.style.transition = 'none';
+      el.style.opacity = 1;
+      place(el, -10 - Math.random() * 20, 70 + Math.random() * 25, 40);
+    });
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      bfs.forEach((el, i) => {
+        const t = i / N * Math.PI * 2;
+        const hx = 16 * Math.sin(t) ** 3, hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+        el.style.transition = '';
+        el.style.transitionDelay = (i * 0.04) + 's';
+        place(el, 47 + hx * 1.6, 34 + hy * 1.1, (Math.random() - .5) * 40);
+      });
+    }));
+    flockTimers.push(setTimeout(() => bfs.forEach((el, i) => {
+      el.style.transitionDelay = (i * 0.03) + 's';
+      place(el, 30 + Math.random() * 80, -15 - Math.random() * 10, -20);
+    }), 5600));
+    flockTimers.push(setTimeout(() => bfs.forEach(el => { el.style.opacity = 0; }), 8600));
+  };
+
+  // ---- scenes: autoplay with auto-scroll, animated slides, and manual control at any time ----
+  const scenes = [...stage.querySelectorAll('.scene')];
+  const couple = $('couple');
+  $('bars').innerHTML = scenes.map(() => '<i><b></b></i>').join('');
+  const fills = [...$('bars').querySelectorAll('b')];
+  scenes.forEach(s => [...s.children].forEach((c, i) => c.style.setProperty('--i', Math.min(i, 8))));
+
+  const INTRO = 12;        // seconds on the opening scene (names appear at 6.5s)
+  const STILL = 9;         // seconds on a scene that fits without scrolling
+  const HOLD_START = 1.8;  // pause before a long scene starts scrolling
+  const HOLD_END = 2.5;    // pause at the bottom before moving on
+  const IDLE = 3.5;        // after the guest scrolls or holds, wait this long before carrying on
+  const speed = () => stage.clientWidth * 0.06;   // auto-scroll, pixels per second
+
+  let cur = -1, playing = !reduce, t = 0, pos = 0, endT = null, userUntil = 0, held = false;
+
+  const walkIn = () => {
+    couple.style.transition = 'none';
+    couple.classList.remove('in');
+    void couple.offsetWidth;
+    couple.style.transition = '';
+    flockTimers.push(setTimeout(() => couple.classList.add('in'), 2500));
+  };
+
+  const show = (n, dir) => {
+    n = Math.max(0, Math.min(scenes.length - 1, n));
+    if (n === cur) return;
+    dir = dir || (n > cur ? 1 : -1);
+    const old = scenes[cur], nw = scenes[n];
+    if (old) {
+      old.style.transitionDelay = '0s';
+      old.style.transform = `translateX(${-dir * 14}cqw) scale(.96)`;
+      old.classList.remove('on');
+    }
+    nw.style.transition = 'none';
+    nw.style.transform = `translateX(${dir * 14}cqw) scale(.96)`;
+    nw.scrollTop = 0;
+    void nw.offsetWidth;
+    nw.style.transition = '';
+    nw.style.transform = '';
+    const opening = n === 0 && !reduce;
+    nw.style.transitionDelay = opening ? '6.5s' : '0s';
+    nw.classList.add('on');
+    if (opening) { flock(); walkIn(); }
+    else if (n === 0) couple.classList.add('in');
+    cur = n; t = 0; pos = 0; endT = null; userUntil = 0;
+    fills.forEach((f, i) => { f.style.width = i < n ? '100%' : '0%'; });
+    $('prev').disabled = n === 0;
+    $('next').disabled = n === scenes.length - 1;
+    couple.classList.toggle('hide', n !== 0);
+    if (n > 0) $('hint').style.opacity = 0;
+  };
+
+  const setPlaying = p => {
+    playing = p;
+    $('pp').setAttribute('aria-pressed', p);
+    $('pp').setAttribute('aria-label', p ? 'થોભાવો' : 'ચાલુ કરો');
+    $('pp-play').style.display = p ? 'none' : '';
+    $('pp-pause').style.display = p ? '' : 'none';
+  };
+
+  const advance = () => {
+    if (cur < scenes.length - 1) show(cur + 1, 1);
+    else show(0, 1);   // after the last scene, start again from the opening animation
+  };
+
+  const step = (dt, now) => {
+    const s = scenes[cur];
+    const max = s.scrollHeight - s.clientHeight;
+    const scrollable = s.classList.contains('scroll') && max > 4;
+    if (held || now < userUntil) {          // the guest is in control
+      pos = s.scrollTop;
+      if (scrollable) fills[cur].style.width = (pos / max * 100) + '%';
+      return;
+    }
+    t += dt;
+    if (!scrollable) {
+      const dur = cur === 0 ? INTRO : STILL;
+      fills[cur].style.width = Math.min(100, t / dur * 100) + '%';
+      if (t >= dur) advance();
+      return;
+    }
+    if (t > HOLD_START && pos < max) {
+      pos = Math.min(max, pos + speed() * dt);
+      s.scrollTop = pos;
+    }
+    fills[cur].style.width = (pos / max * 100) + '%';
+    if (pos >= max - 1) {
+      if (endT === null) endT = t;
+      if (t - endT > HOLD_END) advance();
+    }
+  };
+
+  let last = performance.now();
+  const loop = () => {
+    const now = performance.now();
+    const dt = Math.min(0.1, (now - last) / 1000);
+    last = now;
+    if (playing && cur >= 0 && !document.hidden) step(dt, now);
+  };
+
+  // manual control: buttons, keys, taps, holding, and scrolling
+  const pause = ms => { userUntil = performance.now() + ms; };
+  $('prev').addEventListener('click', () => show(cur - 1, -1));
+  $('next').addEventListener('click', () => show(cur + 1, 1));
+  $('pp').addEventListener('click', () => {
+    if (!playing && cur === scenes.length - 1) show(0, -1);
+    setPlaying(!playing);
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') show(cur + 1, 1);
+    if (e.key === 'ArrowLeft') show(cur - 1, -1);
+    if (e.key === ' ' && !e.target.closest('button,a')) { e.preventDefault(); $('pp').click(); }
+  });
+  scenes.forEach(s => {
+    s.addEventListener('wheel', () => pause(IDLE * 1000), {passive: true});
+    s.addEventListener('touchmove', () => pause(IDLE * 1000), {passive: true});
+    s.addEventListener('scroll', () => {
+      if (Math.abs(s.scrollTop - pos) > 3) { pause(IDLE * 1000); pos = s.scrollTop; endT = null; }
+    }, {passive: true});
+  });
+  // tap the right side to go on and the left side to go back; press and hold to pause, like a story
+  let down = null;
+  stage.addEventListener('pointerdown', e => {
+    if (e.target.closest('button,a')) return;
+    down = {x: e.clientX, y: e.clientY, at: performance.now()};
+    held = true;
+  });
+  const release = e => {
+    held = false;
+    if (!down) return;
+    const moved = Math.hypot(e.clientX - down.x, e.clientY - down.y);
+    const long = performance.now() - down.at > 350;
+    down = null;
+    if (moved > 10 || long) { pause(IDLE * 1000); return; }
+    const r = stage.getBoundingClientRect();
+    show(cur + (e.clientX - r.left > r.width * 0.35 ? 1 : -1));
+  };
+  stage.addEventListener('pointerup', release);
+  stage.addEventListener('pointercancel', () => { held = false; down = null; pause(IDLE * 1000); });
+
+  setPlaying(playing);
+  show(0, 1);
+  setInterval(loop, 16);
+
+  // background song: plays on a loop from the first touch (browsers block sound before that); the button stops or restarts it
+  const SONG_FILE = 'song.m4a';
+  if (SONG_FILE) {
+    const audio = new Audio(SONG_FILE);
+    audio.loop = true;
+    audio.preload = 'auto';
+    const link = $('song');
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'song';
+    btn.id = 'song';
+    btn.innerHTML = link.querySelector('svg').outerHTML + '<span></span>';
+    link.replaceWith(btn);
+    let stopped = false;
+    const label = () => {
+      const on = !audio.paused;
+      btn.querySelector('span').textContent = on ? 'ગીત બંધ કરો' : 'ગીત ચાલુ કરો';
+      btn.setAttribute('aria-pressed', on);
+    };
+    audio.addEventListener('play', label);
+    audio.addEventListener('pause', label);
+    label();
+    const start = () => { if (!stopped && audio.paused) audio.play().catch(() => {}); };
+    btn.addEventListener('click', () => {
+      if (audio.paused) { stopped = false; audio.play().catch(() => {}); }
+      else { stopped = true; audio.pause(); }
+    });
+    start();   // works where the browser allows sound straight away
+    const firstTouch = e => {
+      if (e.target.closest && e.target.closest('#song')) return;
+      start();
+      ['pointerdown', 'keydown', 'touchstart'].forEach(t => document.removeEventListener(t, firstTouch, true));
+    };
+    ['pointerdown', 'keydown', 'touchstart'].forEach(t => document.addEventListener(t, firstTouch, true));
+  }
+
+  const copy = (btn, text) => btn.addEventListener('click', async () => {
+    const label = btn.textContent;
+    try { await navigator.clipboard.writeText(text); btn.textContent = 'નકલ થઈ ગઈ'; }
+    catch { btn.textContent = 'નકલ ન થઈ, જાતે પસંદ કરો'; }
+    setTimeout(() => { btn.textContent = label; }, 2000);
+  });
+  copy($('copy-venue'), 'પ્રેરણાધામ લાલગેબી આશ્રમ, ભવનાથ તળેટી, જુનાગઢ');
+  copy($('copy-home'), 'શ્રી વજુભાઈ ખીમજીભાઈ ચુડાસમા, ૭, સાગર નિવાસ, કાર્ટર રોડ નં. ૫, બોરીવલી (ઈસ્ટ), મુંબઈ – ૪૦૦૦૬૬, મો. ૯૮૬૭૪૪૭૯૭૯');
+}
+</script>
+</body>
+</html>
