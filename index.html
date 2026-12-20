@@ -132,10 +132,10 @@ h2 i{font-family:var(--script);font-style:normal;color:var(--wine);font-size:1.1
 .ring{position:relative;width:29.6rem;height:29.6rem;border-radius:50%;margin:2.6rem 0 0 2.6rem;background:radial-gradient(#fffefb 62%,#f6e7bf 67%,#d9b765 69.5%,#f7e9c4 70%);box-shadow:0 0 0 .12rem #b48c4a,0 0 0 .75rem #fbf3e2,0 0 0 .85rem #b48c4a,0 1.4rem 2.8rem rgba(120,70,60,.22)}
 .ring::after{content:"";position:absolute;inset:-.5rem;border-radius:50%;border:.2rem dotted #c59b50}
 .mom:nth-of-type(even) .ring{margin-left:6.8rem}.mom{position:relative;margin-top:4.2rem}.mom:first-of-type{margin-top:3rem}
-.ring .ph{position:absolute;inset:.5rem;border-radius:50%;background-size:cover;background-position:50%;clip-path:circle(0% at 50% 50%);transition:clip-path 1.5s cubic-bezier(.5,0,.2,1) .35s}.mom.in .ph{clip-path:circle(50% at 50% 50%)}
-.ring .seal{top:50%;width:6rem;height:6rem;margin:-3rem}.mom.in .seal{opacity:0;transform:scale(1.4) rotate(90deg);filter:blur(.5rem)}
+.ring .ph{position:absolute;inset:.5rem;border-radius:50%;background-size:cover;background-position:50%;clip-path:circle(0% at 50% 50%);transition:clip-path 1.05s cubic-bezier(.45,.05,.4,1) .3s;z-index:2}.mom.in .ph{clip-path:circle(50% at 50% 50%)}
+.ring .seal{top:50%;width:6rem;height:6rem;margin:-3rem}.ring .seal{z-index:1;transition:opacity .5s linear .2s}.mom.in .seal{opacity:0}
 .mom .spray{left:.8rem;top:-1.6rem;z-index:2;opacity:1;transform:none}.mom .spray.r{left:auto;right:.8rem}
-.cap{font-size:2.1rem;text-align:center;margin:2rem 0 0;color:#6b4a56;opacity:0;transition:opacity 1s 1.2s;padding-right:4rem}.mom:nth-of-type(even) .cap{padding:0 0 0 4rem}.mom.in .cap{opacity:1}
+.cap{font-size:2.1rem;text-align:center;margin:2rem 0 0;color:#6b4a56;opacity:0;transition:opacity .5s .95s;padding-right:4rem}.mom:nth-of-type(even) .cap{padding:0 0 0 4rem}.mom.in .cap{opacity:1}
 
 /* place */
 #place{background:linear-gradient(#e9f1f3,#f1f0f0 45%,#f1cfd3);padding:3rem 0 6rem;text-align:center}
@@ -271,7 +271,8 @@ const see=(els,th,f,once=true)=>{const o=new IntersectionObserver(es=>es.forEach
 const inn=e=>e.classList.add('in');see(all('[data-r],[data-s]'),.25,inn);
 /* the painting is clipped to a sliver at first, so watch its heading instead */
 {const o=new IntersectionObserver(es=>{if(es[0].isIntersecting){inn($('paint'));o.disconnect()}},{root:page,rootMargin:'0px 0px -22% 0px'});o.observe($('pName'))}
-see(all('.mom'),.45,e=>{inn(e);burst(e.querySelector('.ring'),16)});
+/* each picture opens out of its flower once the flower is well inside the screen */
+{const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){inn(e.target.closest('.mom'));o.unobserve(e.target)}}),{root:page,threshold:1,rootMargin:'0px 0px -10% 0px'});all('.ring .seal').forEach(e=>o.observe(e))}
 /* scroll unrolls from its middle */
 const par=$('parch');function roll(p){const H=$('paper').offsetHeight,c=.33,g=.008*(1-p)+0,a=c*(1-p)-g*(1-p),b=c+(1-c)*p+g;$('paper').style.clipPath=`inset(${Math.max(0,a)*100}% 0 ${Math.max(0,1-b)*100}% 0)`;$('rodA').style.transform=`translateY(${Math.max(0,a-.008*(1-p))*H}px)`;$('rodB').style.transform=`translateY(${Math.min(1,b+.008*(1-p))*H}px)`}
 roll(0);document.fonts.ready.then(()=>{if(!par.dataset.done)roll(0)});addEventListener('resize',()=>roll(par.dataset.done?1:0));
