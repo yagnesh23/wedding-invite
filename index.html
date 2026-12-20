@@ -223,7 +223,7 @@ const OURS={
   {name:'Sangeet',icon:'bells',start:'2027-03-10T19:00',place:'',note:'Let the music, madness & magic begin.\nDress code: chaniya choli',color:'pink'},
   {name:'Wedding',icon:'fire',start:'2027-03-11T12:49',place:'Prernadham Lalgebi Ashram',note:'Followed by lunch at 12:00 noon',color:'red'}],
  moments:['His name in my mehndi','Roses tucked into jasmine','Our wedding knot'],
- venue:'Prernadham Lalgebi Ashram',address:'Bhavnath Taleti,\nJunagadh, Gujarat',venueNote:'',map:'Lalgebi Ashram Bhavnath Taleti Junagadh',
+ venue:'Prernadham Lalgebi Ashram',address:'Bhavnath Taleti,\nJunagadh, Gujarat',venueNote:'',directions:'https://share.google/IgBLtgjrQODgrScSH',
 };
 /* the same details in Gujarati. Keep the events in the same order as above */
 const GUJ={
@@ -277,7 +277,7 @@ $('pavs').innerHTML=BASE.events.map((e,i)=>{const c=CO[e.color]||CO.red;return`$
 $('moms').innerHTML=BASE.moments.map((m,i)=>`<section class="mom" style="overflow:visible"><div class="ring"><div class="ph" style="background-image:var(--moment${i+1})"></div><div class="seal bg"></div></div><div class="spray bg ${i%2?'r':''}"></div><p class="it cap"></p></section>`).join('');
 const evHTML=(e,i)=>{const w=ymd(e.start),t=e.time||(e.start.length>10?clock(e.start):'');return`<svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.300" stroke-linejoin="round" stroke-linecap="round">${IC[e.icon]||IC.flower}</svg><h3 data-fit="27">${esc(e.name)}</h3><p class="when">${L.d3[w.w]} ${num(w.d)} ${L.mon[w.m]}${t?`<b>◆</b>${esc(t)}`:''}</p>${e.place?`<p class="where">${esc(e.place)}</p>`:''}${(([n,d])=>`<p class="it note">${esc(n.trim())}</p>${d?`<p class="dress">${L.dress}: <b>${esc(d.trim())}</b></p>`:''}`)(e.note.split(/dress code:/i))}<a class="link" href="#" data-ics="${i}">${L.add}</a>`};
 /* slow auto-scroll. speed: how far it moves each second, where 844 is one full phone screen */
-const drift={speed:36,on:!matchMedia('(prefers-reduced-motion:reduce)').matches,until:0,pos:0,touch:false};
+const drift={speed:52,on:!matchMedia('(prefers-reduced-motion:reduce)').matches,until:0,pos:0,touch:false};
 const autoLabel=()=>all('[data-auto]').forEach(e=>e.textContent=drift.on?L.autoOff:L.autoOn);
 let recount;
 /* live countdown to the last event (the wedding), in India time */
@@ -298,7 +298,7 @@ function say(l){lang=l;L=WORDS[l];D=l==='gu'?{...BASE,...GUJ,events:BASE.events.
  $('month').innerHTML=L.mon[W.m]+`<span>${num(W.y)}</span>`;$('day').textContent=`${L.day[W.w]} ${num(W.d)} ${L.mon[W.m]}`;
  all('b',$('grid')).forEach((e,i)=>e.textContent=L.d2[i]);all('.d',$('grid')).forEach(e=>e.textContent=num(e.dataset.d));
  all('.ev').forEach((e,i)=>e.innerHTML=evHTML(D.events[i],i));all('.cap').forEach((e,i)=>e.textContent=D.moments[i]);
- $('meet').innerHTML=L.meet(esc(D.city));$('pName').textContent=D.venue;$('pAddr').textContent=D.address;$('pNote').textContent=D.venueNote;$('dir').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(BASE.map);
+ $('meet').innerHTML=L.meet(esc(D.city));$('pName').textContent=D.venue;$('pAddr').textContent=D.address;$('pNote').textContent=D.venueNote;$('dir').href=BASE.directions||'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(BASE.map);
  const strip=s=>s.replace(/<[^>]+>/g,'');$('sheet').innerHTML=[['invite',L.invite],['save',L.save],['events',L.events],['moments',L.moments],['place',L.meet(esc(D.city))],['end',L.again]].map(([i,t])=>`<button data-go="${i}">${strip(t)}</button>`).join('')+`<button class="tongue" data-auto></button>`+(demo?'':`<button class="tongue" data-lang="${l==='gu'?'en':'gu'}" lang="${l==='gu'?'en':'gu'}">${L.other}</button>`);
  recount();autoLabel()}
 /* English unless the guest chose Gujarati before, or the link ends in ?lang=gu */
