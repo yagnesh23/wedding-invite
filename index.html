@@ -67,7 +67,7 @@ h2 i{font-family:var(--script);font-style:normal;color:var(--wine);font-size:1.1
 .idle #flower span{animation:nudge 3.4s ease-in-out infinite}@keyframes nudge{0%,55%,100%{transform:rotate(0)}68%{transform:rotate(24deg)}80%{transform:rotate(-5deg)}90%{transform:rotate(3deg)}}
 .coverText{position:absolute;left:0;right:0;top:0;bottom:0;text-align:center;pointer-events:none;transition:opacity .6s,filter .6s}
 .coverText.gone{opacity:0;filter:blur(.4rem)}
-.coverText .top{position:absolute;left:0;right:0;top:6.5%}
+.coverText .top{position:absolute;left:0;right:0;top:7.4rem}.coverText .logo{width:8.6rem;height:8.6rem}.coverText .one{margin-top:1rem}
 .shubh{font:2rem/1.3 'Tiro Devanagari Hindi',serif;color:#8b2c55;display:flex;justify-content:center;align-items:center;gap:1.1rem;margin-top:.6rem}.shubh::before,.shubh::after{content:"";width:3rem;height:.1rem;background:#c9a0ad}
 .one{width:29rem;margin:1.9rem auto 0;white-space:nowrap;line-height:1.1;display:flex;justify-content:center;align-items:baseline}
 .one .n1{font-size:6.6rem}.one .amp{margin:0 .5rem 0 .6rem;font-size:2.8rem;position:relative;top:-.6rem}.one .n2{display:inline;margin:0;font-size:6.7rem}
@@ -82,8 +82,9 @@ h2 i{font-family:var(--script);font-style:normal;color:var(--wine);font-size:1.1
 #music.on{color:#fff;background:var(--wine)}
 #sheet{position:absolute;z-index:41;right:1.6rem;bottom:calc(7.4rem + env(safe-area-inset-bottom));background:rgba(255,250,248,.97);border-radius:1.8rem;box-shadow:0 1rem 4rem rgba(70,30,40,.3);padding:1rem;min-width:20rem;transform-origin:100% 100%;transition:opacity .25s,transform .25s,visibility .25s}#sheet button{display:block;width:100%;text-align:left;padding:.9rem 1.4rem;font-size:1.8rem;border-radius:1rem}#sheet button:hover{background:#f6e3e8;color:var(--wine)}
 
+.heroText{top:4.2%}.mantra{margin-top:.6rem}.names{margin-top:1rem}.heroText .date{margin-top:.8rem}
 /* shorter screens: tighter cover, names on one line above the couple */
-#phone.short{--cy:54.5%}.short .coverText .top{top:4.5%}.short .coverText .logo{width:6.6rem;height:6.6rem}.short .coverText .one{margin-top:1.1rem}.short .coverText .date{margin-top:.8rem}
+#phone.short{--cy:54.5%}.short .coverText .top{top:5.5rem}.short .coverText .shubh{margin-top:.2rem}.short .coverText .logo{width:6.6rem;height:6.6rem}.short .coverText .one{margin-top:.4rem}.short .coverText .date{margin-top:.4rem}
 .short .heroText{top:3.2%}.short .heroText .logo{width:6.4rem;height:6.4rem}.short .mantra{margin-top:.5rem;font-size:1.4rem}.short .names{display:flex;justify-content:center;align-items:baseline;margin-top:.6rem;line-height:1.1}.short .names .n1{font-size:5.2rem}.short .names .n2{display:inline;margin:0;font-size:5.3rem}.short .names .amp{margin:0 .5rem 0 .6rem}.short .heroText .date{margin-top:.5rem;font-size:1.7rem}
 
 /* invitation scroll */
