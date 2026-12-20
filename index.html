@@ -11,7 +11,7 @@
 /* 1rem = 10 units of a 390-unit-wide screen, so everything scales with the phone */
 #phone{--cy:51%}
 :root{--pw:100vw;--ph:100vh;
- --cover-top:url(img/cover-top.webp);--cover-mid:url(img/cover-mid.webp);--cover-bot:url(img/cover-bot.webp);--clasp-l:url(img/clasp-l.webp);--clasp-r:url(img/clasp-r.webp);--brooch:url(img/brooch.webp);--garland1:url(img/garland1.webp);--garland2:url(img/garland2.webp);--garland3:url(img/garland3.webp);--garland4:url(img/garland4.webp);--roses4:url(img/roses4.webp);--roses1:url(img/roses1.webp);--roses2:url(img/roses2.webp);--roses3:url(img/roses3.webp);--scene:url(img/scene.webp);--swing:url(img/swing.webp);--couple:url(img/couple.webp);--front:url(img/front.webp);--lake:url(img/lake.webp);--painting:url(img/painting.webp);--pavilion:url(img/pavilion.webp);--spray:url(img/spray.webp);--moment1:url(img/moment1.webp);--moment2:url(img/moment2.webp);--moment3:url(img/moment3.webp);
+ --cover-top:url(img/cover-top.webp);--cover-mid:url(img/cover-mid.webp);--cover-bot:url(img/cover-bot.webp);--clasp-l:url(img/clasp-l.webp);--clasp-r:url(img/clasp-r.webp);--brooch:url(img/brooch.webp);--garland1:url(img/garland1.webp);--garland2:url(img/garland2.webp);--garland3:url(img/garland3.webp);--garland4:url(img/garland4.webp);--roses4:url(img/roses4.webp);--roses1:url(img/roses1.webp);--roses2:url(img/roses2.webp);--roses3:url(img/roses3.webp);--scene:url(img/scene.webp);--swing:url(img/swing.webp);--lake:url(img/lake.webp);--painting:url(img/painting.webp);--pavilion:url(img/pavilion.webp);--spray:url(img/spray.webp);--moment1:url(img/moment1.webp);--moment2:url(img/moment2.webp);--moment3:url(img/moment3.webp);
  --ink:#3d4a4c;--wine:#9a1c50;--soft:#6c6a68;--gold:#c9953f;
  --serif:'Bellefair',Georgia,serif;--script:'Great Vibes',cursive;--ital:'Cormorant Infant',Georgia,serif;--sans:'Instrument Sans',system-ui,sans-serif}
 @supports (height:1dvh){:root{--ph:100dvh}}
@@ -46,10 +46,9 @@ h2 i{font-family:var(--script);font-style:normal;color:var(--wine);font-size:1.1
 /* the scene keeps the shape of a 390x844 phone and always covers the screen, so its layers stay lined up */
 .scene{position:absolute;bottom:0;left:50%;width:max(100%,calc(var(--ph)*.46209));aspect-ratio:390/844;translate:-50% 0}
 .scene i{position:absolute;display:block;background-size:100% 100%;background-repeat:no-repeat}
-.scene .back{inset:0;background-image:var(--scene)}.scene .front{inset:0;background-image:var(--front)}
-.jhula{position:absolute;inset:0;transform-origin:51.03% 0;animation:tilt 1.75s cubic-bezier(.364,0,.636,1) -1.46s infinite alternate,near .875s cubic-bezier(.364,0,.636,1) infinite alternate;will-change:rotate,scale}
-.jhula .seat{left:0;width:100%;top:-6.635%;height:94.787%;background-image:var(--swing)}
-.jhula .pair{left:11.795%;width:82.051%;top:50.711%;height:48.578%;background-image:var(--couple)}
+.scene .back{inset:0;background:var(--scene) 50% 100%/cover no-repeat}
+.jhula{position:absolute;inset:0;transform-origin:50% 0;animation:tilt 1.75s cubic-bezier(.364,0,.636,1) -1.46s infinite alternate,near .875s cubic-bezier(.364,0,.636,1) infinite alternate;will-change:rotate,scale}
+.jhula .seat{left:6%;width:88%;bottom:2.4%;aspect-ratio:790/1185;background-image:var(--swing)}
 /* measured from the reel: the jhula comes nearer at both ends of a 3.5s swing and tilts a third of a degree */
 @keyframes tilt{from{rotate:-.29deg}to{rotate:.29deg}}@keyframes near{from{scale:1.014}to{scale:.986}}
 .away,.away *,.away *::before,.away *::after{animation-play-state:paused!important}
@@ -101,7 +100,7 @@ h2 i{font-family:var(--script);font-style:normal;color:var(--wine);font-size:1.1
 
 /* invitation scroll */
 #invite{background:linear-gradient(#f5f1ee,#f6f1ec 70%,#f4ecd9);padding:9.5rem 0 7rem}
-.veil{position:absolute;top:0;left:0;right:0;height:9rem;background:var(--front) 50% 100%/cover no-repeat,var(--scene) 50% 100%/cover no-repeat;-webkit-mask:linear-gradient(rgba(0,0,0,.5),transparent);mask:linear-gradient(rgba(0,0,0,.5),transparent)}
+.veil{position:absolute;top:0;left:0;right:0;height:9rem;background:var(--scene) 50% 100%/cover no-repeat;-webkit-mask:linear-gradient(rgba(0,0,0,.5),transparent);mask:linear-gradient(rgba(0,0,0,.5),transparent)}
 .parch{position:relative;width:35rem;margin:3.4rem auto 0}
 .paper{margin:0 1.6rem;padding:4.6rem 2.2rem 4.4rem;text-align:center;position:relative;background:radial-gradient(75% 70% at 50% 50%,#fffefb 55%,#f3e6c8 85%,#dcbf86);border:solid #cfa45c;border-width:0 .2rem;box-shadow:inset 0 0 0 .35rem #f7ecd2,inset 0 0 0 .45rem rgba(190,140,60,.6);clip-path:inset(33% 0 67% 0)}
 .paper .spray{opacity:1;transform:none;width:6.2rem;height:7.8rem;top:1rem;left:.4rem}.paper .spray.r{left:auto;right:.4rem}
@@ -152,7 +151,7 @@ h2 i{font-family:var(--script);font-style:normal;color:var(--wine);font-size:1.1
 
 /* place */
 #place{background:linear-gradient(#e9f1f3,#f1f0f0 45%,#f1cfd3);padding:3rem 0 6rem;text-align:center}
-.paint{width:36rem;height:24.5rem;margin:2.2rem auto 1.8rem;background-image:var(--painting);clip-path:inset(0 49% 0 49%);transition:clip-path 2.2s cubic-bezier(.5,0,.15,1) .2s;-webkit-mask:linear-gradient(transparent,#000 9%,#000 88%,transparent),linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(transparent,#000 9%,#000 88%,transparent) intersect,linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}.paint.in{clip-path:inset(0)}
+.paint{width:36rem;height:22.5rem;margin:2.2rem auto 1.8rem;background-image:var(--painting);clip-path:inset(0 49% 0 49%);transition:clip-path 2.2s cubic-bezier(.5,0,.15,1) .2s;-webkit-mask:linear-gradient(transparent,#000 9%,#000 88%,transparent),linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(transparent,#000 9%,#000 88%,transparent) intersect,linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}.paint.in{clip-path:inset(0)}
 #place h3{font-weight:400;font-size:2.6rem;line-height:1.2;padding:0 2rem}#place .it{font-size:1.9rem;line-height:1.5;margin:.6rem 0 1.4rem}#place p{font-size:1.85rem;line-height:1.55;white-space:pre-line}
 
 /* closing */
@@ -167,7 +166,7 @@ h2 i{font-family:var(--script);font-style:normal;color:var(--wine);font-size:1.1
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="gan" viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 15 17.500 7l6 3.500L30 3l6.500 7.500 6-3.500L40 15M20 15q10-3.500 20 0M30 3v-1.500"/><path d="M21 17C8 11 1 22 7 33c3 6 9 8 13 4M39 17c13-6 20 5 14 16-3 6-9 8-13 4M12 22c-2 4 0 9 4 11M48 22c2 4 0 9-4 11"/><path d="M21 17c-3 8-2 15 2 20 2 3 3 7 3 11 0 8 11 10 13 3 1-4-3-7-6-4M39 17c3 8 2 15-2 20-2 3-3 5-3 8M24 38l-5 4M36 38l5 4M28 21l2-3 2 3-2 5z"/><path d="M23.500 27q2 1.500 4 .5M36.500 27q-2 1.500-4 .5M27 33h6M27.500 37h5"/></symbol></svg>
 <main id="phone">
  <div id="page" tabindex="-1">
-  <section id="hero"><div class="scene"><i class="back"></i><div class="jhula"><i class="seat"></i><i class="pair"></i></div><i class="front"></i></div><div class="heroText"><img class="logo" src="img/logo.webp" alt="Y and R wedding logo"><p class="mantra">॥ श्री गणेशाय नमः ॥</p><h1 class="names" style="font-weight:400"><span class="n1" data-n1></span><span class="amp">&amp;</span><span class="n2" data-n2></span></h1><p class="date" data-date></p></div></section>
+  <section id="hero"><div class="scene"><i class="back"></i><div class="jhula"><i class="seat"></i></div></div><div class="heroText"><img class="logo" src="img/logo.webp" alt="Y and R wedding logo"><p class="mantra">॥ श्री गणेशाय नमः ॥</p><h1 class="names" style="font-weight:400"><span class="n1" data-n1></span><span class="amp">&amp;</span><span class="n2" data-n2></span></h1><p class="date" data-date></p></div></section>
   <section id="invite" class="grain"><div class="veil"></div><div class="spray bg" data-s style="top:4.500rem"></div><h2 data-r>Our <i>invitation</i></h2>
    <div class="parch" id="parch"><div class="rod" id="rodA"></div><div class="paper" id="paper"><div class="spray bg"></div><div class="spray bg r"></div><p class="it dear">Dear family and friends,</p><p class="msg" id="msg"></p><div class="rule"></div><div class="pair" id="pair"></div><div class="rule"></div><p class="it dear" style="margin-top:1.600rem">With love,</p><p class="fam">Our families</p></div><div class="rod" id="rodB"></div><div class="seal bg" id="seal"></div></div></section>
   <section id="save" class="grain"><div class="spray r bg" data-s style="top:1rem"></div><h2 data-r>Save the <i>date</i></h2><div class="cal" id="cal" data-r><div class="lake"></div><div class="mono" id="mono"></div><p class="month" id="month"></p><div class="grid" id="grid"></div><p class="it day" id="day"></p></div><a class="link" href="#" data-ics="all" data-r>Add to calendar</a></section>
@@ -226,6 +225,8 @@ document.title=couple+' · Wedding Invitation';
 /* paper grain */
 {const c=document.createElement('canvas');c.width=c.height=140;const g=c.getContext('2d'),d=g.createImageData(140,140);for(let i=0;i<d.data.length;i+=4){d.data[i]=150;d.data[i+1]=130;d.data[i+2]=120;d.data[i+3]=Math.random()*26}g.putImageData(d,0,0);document.documentElement.style.setProperty('--grain','url('+c.toDataURL()+')')}
 
+/* the jhula picture's own chain, repeated upwards to the top of the screen */
+all('.seat').forEach(e=>{for(const[x,h]of[[48,154],[706,156]])for(let n=0;n<6;n++)e.insertAdjacentHTML('beforeend',`<i style="left:${x/7.9}%;width:${36/7.9}%;height:${h/11.85}%;bottom:${100+n*h/11.85}%;background:var(--swing) ${x/7.54}% 0/${79000/36}% ${118500/h}% no-repeat"></i>`)});
 /* words */
 all('[data-n1]').forEach(e=>e.textContent=A.name);all('[data-n2]').forEach(e=>e.textContent=B.name);
 all('[data-date]').forEach(e=>e.innerHTML=`${W.d} ${MON[W.m]} ${W.y}<b>◆</b>${esc(D.city)}`);
