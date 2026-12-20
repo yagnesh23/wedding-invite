@@ -44,7 +44,7 @@ h2 i{font-family:var(--script);font-style:normal;color:var(--wine);font-size:1.1
 
 /* language: a dropdown on the cover and first page, and a button in the menu */
 #lang{top:calc(1.6rem + env(safe-area-inset-top));right:1.6rem;height:3.6rem;padding:0 2.9rem 0 1.4rem;border-radius:2rem;font:500 max(16px,1.5rem)/3.6rem 'Instrument Sans','Hind Vadodara',system-ui,sans-serif;cursor:pointer;appearance:none;-webkit-appearance:none;border:0;background:rgba(255,249,250,.92) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%235b4a50' stroke-width='1.5'%3E%3Cpath d='M2 4l4 4 4-4'/%3E%3C/svg%3E") calc(100% - 1.1rem) 50%/1.2rem no-repeat}
-#lang option{color:#3d4a4c;background:#fff}#sheet .tongue{border-top:.1rem solid #ecd5d9;border-radius:0 0 1rem 1rem;margin-top:.4rem;color:var(--wine)}
+#lang option{color:#3d4a4c;background:#fff}#sheet .tongue{border-top:.1rem solid #ecd5d9;border-radius:0 0 1rem 1rem;margin-top:.4rem;color:var(--wine)}#sheet .tongue+.tongue{margin-top:0}
 
 /* hero */
 #hero{height:var(--ph);overflow:hidden}
@@ -208,7 +208,7 @@ h2 i{font-family:var(--script);font-style:normal;color:var(--wine);font-size:1.1
  <button class="chip round hide" id="menuBtn" data-a="menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
  <nav id="sheet" class="hide"></nav>
 </main>
-<audio id="song" src="song.m4a" loop preload="none"></audio>
+<audio id="song" src="wedding-song.mp3" loop preload="metadata"></audio>
 <script>
 /* =====================  EDIT YOUR DETAILS HERE  ===================== */
 const OURS={
@@ -242,10 +242,10 @@ const GUJ={
 /* headings, buttons, months and days in each language */
 const WORDS={
  en:{mantra:'॥ श्री गणेशाय नमः ॥',shubh:'शुभ विवाह',invite:'Our <i>invitation</i>',dear:'Dear family and friends,',love:'With love,',fam:'Our families',save:'Save the <i>date</i>',add:'Add to calendar',events:'The <i>celebrations</i>',moments:'Little <i>moments</i>',meet:c=>`Meet us in <i>${c}</i>`,dir:'Get directions',again:'Back to the beginning',turn:'Turn the flower',skip:'Skip opening',pill:'Our invitation',dress:'Dress code',title:'Wedding Invitation',ics:c=>c+' wedding',other:'ગુજરાતી',
-  left:'Time left until the wedding',open:'Turn the flower to open the invitation',replay:'Play the opening again',menu:'Menu',play:'Play music',pause:'Pause music',count:['Days','Hours','Minutes','Seconds'],
+  left:'Time left until the wedding',open:'Turn the flower to open the invitation',replay:'Play the opening again',menu:'Menu',autoOn:'Start auto-scroll',autoOff:'Stop auto-scroll',play:'Play music',pause:'Pause music',count:['Days','Hours','Minutes','Seconds'],
   mon:['January','February','March','April','May','June','July','August','September','October','November','December'],day:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],d3:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],d2:['Su','Mo','Tu','We','Th','Fr','Sa']},
  gu:{mantra:'॥ શ્રી ગણેશાય નમઃ ॥',shubh:'શુભ વિવાહ',invite:'અમારું <i>આમંત્રણ</i>',dear:'સ્નેહી પરિવારજનો અને મિત્રો,',love:'સ્નેહ સાથે,',fam:'અમારો પરિવાર',save:'તારીખ <i>યાદ રાખશો</i>',add:'કૅલેન્ડરમાં ઉમેરો',events:'શુભ <i>પ્રસંગો</i>',moments:'મીઠી <i>પળો</i>',meet:c=>`<i>${c}માં</i> મળીએ`,dir:'રસ્તો જુઓ',again:'ફરી શરૂઆતથી જુઓ',turn:'ફૂલ ફેરવો',skip:'આગળ વધો',pill:'અમારું આમંત્રણ',dress:'ડ્રેસ કોડ',title:'લગ્ન આમંત્રણ',ics:c=>c+' લગ્ન',other:'English',
-  left:'લગ્ન સુધીનો બાકી સમય',open:'આમંત્રણ ખોલવા માટે ફૂલ ફેરવો',replay:'શરૂઆત ફરી જુઓ',menu:'મેનૂ',play:'સંગીત વગાડો',pause:'સંગીત બંધ કરો',count:['દિવસ','કલાક','મિનિટ','સેકન્ડ'],
+  left:'લગ્ન સુધીનો બાકી સમય',open:'આમંત્રણ ખોલવા માટે ફૂલ ફેરવો',replay:'શરૂઆત ફરી જુઓ',menu:'મેનૂ',autoOn:'આપમેળે સ્ક્રોલ ચાલુ કરો',autoOff:'આપમેળે સ્ક્રોલ બંધ કરો',play:'સંગીત વગાડો',pause:'સંગીત બંધ કરો',count:['દિવસ','કલાક','મિનિટ','સેકન્ડ'],
   mon:['જાન્યુઆરી','ફેબ્રુઆરી','માર્ચ','એપ્રિલ','મે','જૂન','જુલાઈ','ઑગસ્ટ','સપ્ટેમ્બર','ઑક્ટોબર','નવેમ્બર','ડિસેમ્બર'],day:['રવિવાર','સોમવાર','મંગળવાર','બુધવાર','ગુરુવાર','શુક્રવાર','શનિવાર'],d3:['રવિ','સોમ','મંગળ','બુધ','ગુરુ','શુક્ર','શનિ'],d2:['ર','સો','મં','બુ','ગુ','શુ','શ']}};
 /* the words used in the video: open the page with ?demo to see them */
 const DEMO={
@@ -276,6 +276,9 @@ const tassel='<svg viewBox="0 0 20 60" width="100%" height="100%"><path d="M10 0
 $('pavs').innerHTML=BASE.events.map((e,i)=>{const c=CO[e.color]||CO.red;return`${i?`<div style="position:relative"><div class="spray bg ${i%2?'r':''}" data-s style="top:-1rem"></div></div>`:''}<div class="pav" style="--b:${c[0]};--c:${c[1]}"><div class="hole"><div class="ev"></div><div class="blind"><i class="bg"></i></div></div><div class="frame bg"><i class="roof"></i></div><div class="tas a">${tassel}</div><div class="tas b">${tassel}</div><div class="ripple">${[[4,92],[12,70],[0,60],[46,50],[16,66],[30,44],[40,24]].map(([x,w],k)=>`<i style="left:${x}%;width:${w}%;top:${k*.62}rem;animation-delay:-${k*.7}s"></i>`).join('')}</div></div>`}).join('');
 $('moms').innerHTML=BASE.moments.map((m,i)=>`<section class="mom" style="overflow:visible"><div class="ring"><div class="ph" style="background-image:var(--moment${i+1})"></div><div class="seal bg"></div></div><div class="spray bg ${i%2?'r':''}"></div><p class="it cap"></p></section>`).join('');
 const evHTML=(e,i)=>{const w=ymd(e.start),t=e.time||(e.start.length>10?clock(e.start):'');return`<svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.300" stroke-linejoin="round" stroke-linecap="round">${IC[e.icon]||IC.flower}</svg><h3 data-fit="27">${esc(e.name)}</h3><p class="when">${L.d3[w.w]} ${num(w.d)} ${L.mon[w.m]}${t?`<b>◆</b>${esc(t)}`:''}</p>${e.place?`<p class="where">${esc(e.place)}</p>`:''}${(([n,d])=>`<p class="it note">${esc(n.trim())}</p>${d?`<p class="dress">${L.dress}: <b>${esc(d.trim())}</b></p>`:''}`)(e.note.split(/dress code:/i))}<a class="link" href="#" data-ics="${i}">${L.add}</a>`};
+/* slow auto-scroll. speed: how far it moves each second, where 844 is one full phone screen */
+const drift={speed:36,on:!matchMedia('(prefers-reduced-motion:reduce)').matches,until:0,pos:0,touch:false};
+const autoLabel=()=>all('[data-auto]').forEach(e=>e.textContent=drift.on?L.autoOff:L.autoOn);
 let recount;
 /* live countdown to the last event (the wedding), in India time */
 {const last=BASE.events[BASE.events.length-1],at=+new Date(last.start+':00+05:30'),box=$('count');let old={};
@@ -296,8 +299,8 @@ function say(l){lang=l;L=WORDS[l];D=l==='gu'?{...BASE,...GUJ,events:BASE.events.
  all('b',$('grid')).forEach((e,i)=>e.textContent=L.d2[i]);all('.d',$('grid')).forEach(e=>e.textContent=num(e.dataset.d));
  all('.ev').forEach((e,i)=>e.innerHTML=evHTML(D.events[i],i));all('.cap').forEach((e,i)=>e.textContent=D.moments[i]);
  $('meet').innerHTML=L.meet(esc(D.city));$('pName').textContent=D.venue;$('pAddr').textContent=D.address;$('pNote').textContent=D.venueNote;$('dir').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(BASE.map);
- const strip=s=>s.replace(/<[^>]+>/g,'');$('sheet').innerHTML=[['invite',L.invite],['save',L.save],['events',L.events],['moments',L.moments],['place',L.meet(esc(D.city))],['end',L.again]].map(([i,t])=>`<button data-go="${i}">${strip(t)}</button>`).join('')+(demo?'':`<button class="tongue" data-lang="${l==='gu'?'en':'gu'}" lang="${l==='gu'?'en':'gu'}">${L.other}</button>`);
- recount()}
+ const strip=s=>s.replace(/<[^>]+>/g,'');$('sheet').innerHTML=[['invite',L.invite],['save',L.save],['events',L.events],['moments',L.moments],['place',L.meet(esc(D.city))],['end',L.again]].map(([i,t])=>`<button data-go="${i}">${strip(t)}</button>`).join('')+`<button class="tongue" data-auto></button>`+(demo?'':`<button class="tongue" data-lang="${l==='gu'?'en':'gu'}" lang="${l==='gu'?'en':'gu'}">${L.other}</button>`);
+ recount();autoLabel()}
 /* English unless the guest chose Gujarati before, or the link ends in ?lang=gu */
 {let l=(location.search.match(/[?&]lang=(en|gu)\b/)||[])[1];try{l=l||localStorage.getItem('lang')}catch(e){}say(!demo&&l==='gu'?'gu':'en');$('lang').hidden=demo}
 /* keep the guest at the same place on the page while the words change */
@@ -343,7 +346,7 @@ page.addEventListener('scroll',chrome_,{passive:true});
  const up=()=>{if(prev===null)return;prev=null;if(opened)return;if(moved<8||ang>60)open_();else{const a=ang;tween(400,t=>{if(!opened)turn(a*(1-t))}).then(()=>{if(!opened)op.classList.add('idle')})}};fl.addEventListener('pointerup',up);fl.addEventListener('pointercancel',up);fl.addEventListener('click',()=>{if(!opened&&prev===null)open_()})}
 $('skip').onclick=skip;$('replay').onclick=reset;$('again').onclick=reset;
 const go=id=>page.scrollTo({top:$(id).offsetTop,behavior:'smooth'});$('pill').onclick=()=>go('invite');
-$('menuBtn').onclick=e=>{const v=$('sheet').classList.contains('hide');show('sheet',v);$('menuBtn').setAttribute('aria-expanded',v)};$('sheet').onclick=e=>{const b=e.target.closest('button');if(!b)return;show('sheet',false);if(b.dataset.lang)return speak(b.dataset.lang);b.dataset.go==='end'?reset():go(b.dataset.go)};page.addEventListener('pointerdown',()=>show('sheet',false));
+$('menuBtn').onclick=e=>{const v=$('sheet').classList.contains('hide');show('sheet',v);$('menuBtn').setAttribute('aria-expanded',v)};$('sheet').onclick=e=>{const b=e.target.closest('button');if(!b)return;show('sheet',false);if(b.dataset.lang)return speak(b.dataset.lang);if('auto' in b.dataset){drift.on=!drift.on;drift.until=0;return autoLabel()}b.dataset.go==='end'?reset():go(b.dataset.go)};page.addEventListener('pointerdown',()=>show('sheet',false));
 
 /* ---------- things that happen as you scroll ---------- */
 const see=(els,th,f,once=true)=>{const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){f(e.target);if(once)o.unobserve(e.target)}}),{root:page,threshold:th});els.forEach(e=>o.observe(e))};
@@ -370,6 +373,15 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-ics]');if(
  const v=list.map((x,i)=>{let t;if(x.start.length>10){const s=new Date(x.start+':00+05:30');t=`DTSTART:${st(s)}\r\nDTEND:${st(new Date(+s+72e5))}`}else{const w=ymd(x.start),n=new Date(w.y,w.m,w.d+1);t=`DTSTART;VALUE=DATE:${x.start.replace(/-/g,'')}\r\nDTEND;VALUE=DATE:${n.getFullYear()}${p(n.getMonth()+1)}${p(n.getDate())}`}return`BEGIN:VEVENT\r\nUID:${x.start}-${a.dataset.ics}@wedding-invite\r\nDTSTAMP:${st(new Date())}\r\n${t}\r\nSUMMARY:${tx(x.name)}\r\nLOCATION:${tx((x.place?x.place+', ':'')+D.city)}\r\nEND:VEVENT`}).join('\r\n');
  const u=URL.createObjectURL(new Blob([`BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//wedding-invite//EN\r\n${v}\r\nEND:VCALENDAR\r\n`],{type:'text/calendar'})),l=document.createElement('a');l.href=u;l.download='wedding.ics';l.click();setTimeout(()=>URL.revokeObjectURL(u),5e3)});
 
+/* the page drifts down by itself; any touch, wheel, key or scroll by the guest takes over, and it carries on 4 seconds after they stop */
+{const rest=(ms=4000)=>{drift.until=Math.max(drift.until,performance.now()+ms)};let last=0,was=false;
+ page.addEventListener('touchstart',()=>{drift.touch=true},{passive:true});for(const n of['touchend','touchcancel'])addEventListener(n,()=>{if(drift.touch){drift.touch=false;rest()}},{passive:true});
+ for(const n of['wheel','pointerdown','keydown'])phone.addEventListener(n,()=>rest(),{passive:true});addEventListener('keydown',()=>rest());$('lang').addEventListener('pointerdown',()=>rest(12000));
+ page.addEventListener('scroll',()=>{if(Math.abs(page.scrollTop-drift.pos)>2){drift.pos=page.scrollTop;rest()}},{passive:true});
+ requestAnimationFrame(function go_(now){requestAnimationFrame(go_);const dt=Math.min(.05,(now-last)/1000);last=now;const open=phone.classList.contains('open');if(open&&!was){drift.until=0;rest(3500)}was=open;
+  if(!open||!drift.on||drift.touch||now<drift.until||!$('sheet').classList.contains('hide')){drift.pos=page.scrollTop;drift.v=0;return}
+  if(page.scrollTop>=page.scrollHeight-page.clientHeight-1){drift.pos=page.scrollTop;return}
+  drift.v=Math.min(1,(drift.v||0)+dt/1.5);drift.pos+=drift.speed*drift.v*dt*phone.clientWidth/390;page.scrollTop=drift.pos})}
 addEventListener('keydown',e=>{if(e.key==='Escape')show('sheet',false)});
 /* song */
 const song=$('song');async function play(on){try{on?await song.play():song.pause()}catch(e){on=false}$('music').classList.toggle('on',!song.paused);$('music').setAttribute('aria-pressed',!song.paused);$('music').setAttribute('aria-label',song.paused?L.play:L.pause)}$('music').onclick=()=>play(song.paused);
