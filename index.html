@@ -6,7 +6,7 @@
 <title>Wedding Invitation</title>
 <meta name="theme-color" content="#dfe0a4"><link rel="icon" href="img/logo.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bellefair&family=Cormorant+Infant:ital,wght@1,500;1,600&family=Great+Vibes&family=Instrument+Sans:wght@400;500&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bellefair&family=Cormorant+Infant:ital,wght@1,500;1,600&family=Great+Vibes&family=Instrument+Sans:wght@400;500&family=Tiro+Devanagari+Hindi&family=Farsan&family=Rasa:ital,wght@0,400;0,500;1,500&family=Hind+Vadodara:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* 1rem = 10 units of a 390-unit-wide screen, so everything scales with the phone */
 #phone{--cy:51%}
@@ -14,6 +14,7 @@
  --cover-top:url(img/cover-top.webp);--cover-mid:url(img/cover-mid.webp);--cover-bot:url(img/cover-bot.webp);--clasp-l:url(img/clasp-l.webp);--clasp-r:url(img/clasp-r.webp);--brooch:url(img/brooch.webp);--garland1:url(img/garland1.webp);--garland2:url(img/garland2.webp);--garland3:url(img/garland3.webp);--garland4:url(img/garland4.webp);--roses4:url(img/roses4.webp);--roses1:url(img/roses1.webp);--roses2:url(img/roses2.webp);--roses3:url(img/roses3.webp);--scene:url(img/scene.webp);--swing:url(img/swing.webp);--painting:url(img/painting.webp);--pavilion:url(img/pavilion.webp);--roof:url(img/roof.png);--spray:url(img/spray.webp);--moment1:url(img/moment1.webp);--moment2:url(img/moment2.webp);--moment3:url(img/moment3.webp);
  --ink:#3d4a4c;--wine:#9a1c50;--soft:#6c6a68;--gold:#c9953f;
  --serif:'Bellefair',Georgia,serif;--script:'Great Vibes',cursive;--ital:'Cormorant Infant',Georgia,serif;--sans:'Instrument Sans',system-ui,sans-serif}
+:root:lang(gu){--serif:'Rasa',Georgia,serif;--script:'Farsan','Rasa',serif;--ital:'Rasa',Georgia,serif;--sans:'Hind Vadodara',system-ui,sans-serif}
 @supports (height:1dvh){:root{--ph:100dvh}}
 @media (min-width:560px){:root{--ph:min(94vh,92rem);--pw:calc(min(94vh,920px)*.462)}}
 html{font-size:calc(var(--pw)/39);height:100%;-webkit-text-size-adjust:none;text-size-adjust:none}
@@ -40,6 +41,10 @@ h2 i{font-family:var(--script);font-style:normal;color:var(--wine);font-size:1.1
 [data-r].in{opacity:1;transform:none}
 .spray{position:absolute;width:8.6rem;height:10.75rem;background-image:var(--spray);left:-.4rem;pointer-events:none;transition:transform 2s cubic-bezier(.22,1,.36,1),opacity 1.4s;animation:breeze 5.2s ease-in-out infinite alternate;transform:translate(-4rem,-1rem) rotate(-12deg);opacity:0;transform-origin:0 0}
 .spray.in{transform:none;opacity:1}.spray.r{left:auto;right:-.4rem;scale:-1 1;transform-origin:50% 0;animation-delay:-2.3s}@keyframes breeze{from{rotate:-2.4deg}to{rotate:1.8deg}}
+
+/* language: a dropdown on the cover and first page, and a button in the menu */
+#lang{top:calc(1.6rem + env(safe-area-inset-top));right:1.6rem;height:3.6rem;padding:0 2.9rem 0 1.4rem;border-radius:2rem;font:500 max(16px,1.5rem)/3.6rem 'Instrument Sans','Hind Vadodara',system-ui,sans-serif;cursor:pointer;appearance:none;-webkit-appearance:none;border:0;background:rgba(255,249,250,.92) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%235b4a50' stroke-width='1.5'%3E%3Cpath d='M2 4l4 4 4-4'/%3E%3C/svg%3E") calc(100% - 1.1rem) 50%/1.2rem no-repeat}
+#lang option{color:#3d4a4c;background:#fff}#sheet .tongue{border-top:.1rem solid #ecd5d9;border-radius:0 0 1rem 1rem;margin-top:.4rem;color:var(--wine)}
 
 /* hero */
 #hero{height:var(--ph);overflow:hidden}
@@ -167,32 +172,40 @@ h2 i{font-family:var(--script);font-style:normal;color:var(--wine);font-size:1.1
 @media (prefers-reduced-motion:reduce){.count .out{display:none}}
 #end .one{margin-top:1.8rem}#end .n1{font-size:4.7rem}#end .n2{font-size:4.7rem}#end .amp{font-size:2.4rem}#end .link{margin-top:2.4rem}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
+/* Gujarati letters are taller and wider, so they get their own sizes */
+:lang(gu) h2{letter-spacing:0;font-size:3.1rem;line-height:1.35}:lang(gu) h2 i{font-size:1.25em}
+:lang(gu) .mantra,:lang(gu) .shubh{font-family:'Rasa',serif}
+:lang(gu) .n1,:lang(gu) .n2{font-size:6.6rem;line-height:1.15}:lang(gu) .amp{font-family:'Great Vibes',cursive}
+:lang(gu) .one .n1,:lang(gu) .one .n2{font-size:6.4rem}:lang(gu) #end .n1,:lang(gu) #end .n2{font-size:5rem}
+:lang(gu) .short .names .n1,:lang(gu) .short .names .n2{font-size:5.3rem}
+:lang(gu) .ev h3{font-size:4.2rem;line-height:1.2}:lang(gu) .it{font-style:normal}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="gan" viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 15 17.500 7l6 3.500L30 3l6.500 7.500 6-3.500L40 15M20 15q10-3.500 20 0M30 3v-1.500"/><path d="M21 17C8 11 1 22 7 33c3 6 9 8 13 4M39 17c13-6 20 5 14 16-3 6-9 8-13 4M12 22c-2 4 0 9 4 11M48 22c2 4 0 9-4 11"/><path d="M21 17c-3 8-2 15 2 20 2 3 3 7 3 11 0 8 11 10 13 3 1-4-3-7-6-4M39 17c3 8 2 15-2 20-2 3-3 5-3 8M24 38l-5 4M36 38l5 4M28 21l2-3 2 3-2 5z"/><path d="M23.500 27q2 1.500 4 .5M36.500 27q-2 1.500-4 .5M27 33h6M27.500 37h5"/></symbol></svg>
 <main id="phone">
  <div id="page" tabindex="-1">
-  <section id="hero"><div class="scene"><i class="back"></i><div class="jhula"><i class="seat"></i></div></div><div class="heroText"><img class="logo" src="img/logo.webp" alt="Y and R wedding logo"><p class="mantra">॥ श्री गणेशाय नमः ॥</p><h1 class="names" style="font-weight:400"><span class="n1" data-n1></span><span class="amp">&amp;</span><span class="n2" data-n2></span></h1><p class="date" data-date></p></div></section>
-  <section id="invite" class="grain"><div class="veil"></div><div class="spray bg" data-s style="top:4.500rem"></div><h2 data-r>Our <i>invitation</i></h2>
-   <div class="parch" id="parch"><div class="rod" id="rodA"></div><div class="paper" id="paper"><div class="spray bg"></div><div class="spray bg r"></div><p class="it dear">Dear family and friends,</p><p class="msg" id="msg"></p><div class="rule"></div><div class="pair" id="pair"></div><div class="rule"></div><p class="it dear" style="margin-top:1.600rem">With love,</p><p class="fam">Our families</p></div><div class="rod" id="rodB"></div><div class="seal bg" id="seal"></div></div></section>
-  <section id="save" class="grain"><div class="spray r bg" data-s style="top:1rem"></div><h2 data-r>Save the <i>date</i></h2><div class="cal" id="cal" data-r><div class="lake"></div><div class="mono"><img src="img/logo.webp" alt="Y and R wedding logo"></div><p class="month" id="month"></p><div class="grid" id="grid"></div><p class="it day" id="day"></p></div><a class="link" href="#" data-ics="all" data-r>Add to calendar</a></section>
-  <section id="events"><div class="spray bg" data-s style="top:1rem"></div><h2 data-r>The <i>celebrations</i></h2><div id="pavs"></div></section>
-  <section id="moments" class="grain"><h2 data-r>Little <i>moments</i></h2><div id="moms"></div></section>
-  <section id="place" class="grain"><div class="spray r bg" data-s style="top:1rem"></div><h2 data-r>Meet us in <i id="city"></i></h2><div class="paint bg" id="paint"></div><h3 data-r id="pName"></h3><p class="it" data-r style="--d:.15s" id="pAddr"></p><p data-r style="--d:.3s" id="pNote"></p><p data-r style="--d:.45s;margin-top:1.600rem"><a class="link" id="dir" target="_blank" rel="noopener">Get directions</a></p></section>
-  <section id="end"><div class="spray r bg" data-s style="top:4rem"></div><div class="floor bg"></div><div style="position:relative"><div class="br bg"></div><h2 data-r>Save the <i>date</i></h2><div class="count" id="count" role="timer" aria-label="Time left until the wedding" data-r style="--d:.15s"></div><p class="one" data-r style="--d:.25s"><span class="n1" data-n1></span><span class="amp">&amp;</span><span class="n2" data-n2></span></p><button class="link" data-r style="--d:.5s" id="again">Back to the beginning</button></div></section>
+  <section id="hero"><div class="scene"><i class="back"></i><div class="jhula"><i class="seat"></i></div></div><div class="heroText"><img class="logo" src="img/logo.webp" alt="Y and R wedding logo"><p class="mantra" data-t="mantra"></p><h1 class="names" style="font-weight:400"><span class="n1" data-n1></span><span class="amp">&amp;</span><span class="n2" data-n2></span></h1><p class="date" data-date></p></div></section>
+  <section id="invite" class="grain"><div class="veil"></div><div class="spray bg" data-s style="top:4.500rem"></div><h2 data-r data-t="invite"></h2>
+   <div class="parch" id="parch"><div class="rod" id="rodA"></div><div class="paper" id="paper"><div class="spray bg"></div><div class="spray bg r"></div><p class="it dear" data-t="dear"></p><p class="msg" id="msg"></p><div class="rule"></div><div class="pair" id="pair"></div><div class="rule"></div><p class="it dear" style="margin-top:1.600rem" data-t="love"></p><p class="fam" data-t="fam"></p></div><div class="rod" id="rodB"></div><div class="seal bg" id="seal"></div></div></section>
+  <section id="save" class="grain"><div class="spray r bg" data-s style="top:1rem"></div><h2 data-r data-t="save"></h2><div class="cal" id="cal" data-r><div class="lake"></div><div class="mono"><img src="img/logo.webp" alt="Y and R wedding logo"></div><p class="month" id="month"></p><div class="grid" id="grid"></div><p class="it day" id="day"></p></div><a class="link" href="#" data-ics="all" data-r data-t="add"></a></section>
+  <section id="events"><div class="spray bg" data-s style="top:1rem"></div><h2 data-r data-t="events"></h2><div id="pavs"></div></section>
+  <section id="moments" class="grain"><h2 data-r data-t="moments"></h2><div id="moms"></div></section>
+  <section id="place" class="grain"><div class="spray r bg" data-s style="top:1rem"></div><h2 data-r id="meet"></h2><div class="paint bg" id="paint"></div><h3 data-r id="pName"></h3><p class="it" data-r style="--d:.15s" id="pAddr"></p><p data-r style="--d:.3s" id="pNote"></p><p data-r style="--d:.45s;margin-top:1.600rem"><a class="link" id="dir" target="_blank" rel="noopener" data-t="dir"></a></p></section>
+  <section id="end"><div class="spray r bg" data-s style="top:4rem"></div><div class="floor bg"></div><div style="position:relative"><div class="br bg"></div><h2 data-r data-t="save"></h2><div class="count" id="count" role="timer" data-a="left" data-r style="--d:.15s"></div><p class="one" data-r style="--d:.25s"><span class="n1" data-n1></span><span class="amp">&amp;</span><span class="n2" data-n2></span></p><button class="link" data-r style="--d:.5s" id="again" data-t="again"></button></div></section>
  </div>
  <div id="opening" class="idle"><div class="garlands" id="garlands"></div>
   <div class="door l" id="dL"><div class="face"><div class="t"></div><div class="m"></div><div class="b"></div></div><div class="claspL bg"></div></div>
-  <div class="door r" id="dR"><div class="face"><div class="t"></div><div class="m"></div><div class="b"></div></div><div class="claspR bg" id="bolt"></div><button id="flower" aria-label="Turn the flower to open the invitation"><span class="bg"></span></button></div>
-  <div class="coverText" id="coverText"><div class="sun"></div><div class="top"><img class="logo" src="img/logo.webp" alt="Y and R wedding logo"><p class="shubh">शुभ विवाह</p><p class="one"><span class="n1" data-n1></span><span class="amp">&amp;</span><span class="n2" data-n2></span></p><p class="date" data-date></p></div><svg class="arrow" viewBox="0 0 70 30" fill="none" stroke="currentColor" stroke-width="1.300" stroke-linecap="round"><path d="M3 25C14 5 42 2 62 13M62 13l-3-8M62 13l-9 1"/></svg><p class="it hint">Turn the flower</p></div>
+  <div class="door r" id="dR"><div class="face"><div class="t"></div><div class="m"></div><div class="b"></div></div><div class="claspR bg" id="bolt"></div><button id="flower" data-a="open"><span class="bg"></span></button></div>
+  <div class="coverText" id="coverText"><div class="sun"></div><div class="top"><img class="logo" src="img/logo.webp" alt="Y and R wedding logo"><p class="shubh" data-t="shubh"></p><p class="one"><span class="n1" data-n1></span><span class="amp">&amp;</span><span class="n2" data-n2></span></p><p class="date" data-date></p></div><svg class="arrow" viewBox="0 0 70 30" fill="none" stroke="currentColor" stroke-width="1.300" stroke-linecap="round"><path d="M3 25C14 5 42 2 62 13M62 13l-3-8M62 13l-9 1"/></svg><p class="it hint" data-t="turn"></p></div>
  </div>
  <canvas id="petals"></canvas>
- <button class="chip it" id="skip">Skip opening</button>
- <button class="chip round hide" id="music" aria-label="Play music" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800"><path d="M9 18V6l11-2v12"/><circle cx="6.500" cy="18" r="2.500" fill="currentColor"/><circle cx="17.500" cy="16" r="2.500" fill="currentColor"/></svg></button>
- <button class="chip it hide" id="pill">Our invitation <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.300"><path d="M2 4l4 4 4-4"/></svg></button>
- <button class="chip round hide" id="replay" aria-label="Play the opening again"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10a8.500 8.500 0 1 1 0 5M4 4v6h6"/></svg></button>
- <button class="chip round hide" id="menuBtn" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+ <button class="chip it" id="skip" data-t="skip"></button>
+ <select class="chip" id="lang" aria-label="Language / ભાષા"><option value="en" lang="en">English</option><option value="gu" lang="gu">ગુજરાતી</option></select>
+ <button class="chip round hide" id="music" data-a="play" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800"><path d="M9 18V6l11-2v12"/><circle cx="6.500" cy="18" r="2.500" fill="currentColor"/><circle cx="17.500" cy="16" r="2.500" fill="currentColor"/></svg></button>
+ <button class="chip it hide" id="pill"><span data-t="pill"></span> <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.300"><path d="M2 4l4 4 4-4"/></svg></button>
+ <button class="chip round hide" id="replay" data-a="replay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10a8.500 8.500 0 1 1 0 5M4 4v6h6"/></svg></button>
+ <button class="chip round hide" id="menuBtn" data-a="menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
  <nav id="sheet" class="hide"></nav>
 </main>
 <audio id="song" src="song.m4a" loop preload="none"></audio>
@@ -212,6 +225,28 @@ const OURS={
  moments:['His name in my mehndi','Roses tucked into jasmine','Our wedding knot'],
  venue:'Prernadham Lalgebi Ashram',address:'Bhavnath Taleti,\nJunagadh, Gujarat',venueNote:'',map:'Lalgebi Ashram Bhavnath Taleti Junagadh',
 };
+/* the same details in Gujarati. Keep the events in the same order as above */
+const GUJ={
+ people:[{name:'યજ્ઞેશ',surname:'ચુડાસમા',rel:'સુપુત્ર',parents:['ઈલાબેન અને','વજુભાઈ ચુડાસમાના']},{name:'રિદ્ધિ',surname:'મકવાણા',rel:'સુપુત્રી',parents:['મિનાક્ષીબેન અને','સુભાષભાઈ મકવાણાના']}],
+ city:'જૂનાગઢ',
+ message:'જૂનાગઢ પધારશો. અમારા મંગળફેરાના શુભ પ્રસંગે આપના આશીર્વાદની અભિલાષા છે.',
+ events:[
+  {name:'સાંજી',note:'લગ્નગીતોની સાંજ\nDress code: બાંધણી'},
+  {name:'મંડપ મુહૂર્ત',note:'લગ્નોત્સવની શુભ શરૂઆત.\nDress code: પટોળું'},
+  {name:'મામેરું',note:'મામાના પરિવાર તરફથી ભેટ અને આશીર્વાદ'},
+  {name:'હલ્દી',note:'સમૃદ્ધિ અને સકારાત્મકતાનું પ્રતીક.\nDress code: પીળો ડ્રેસ અથવા સાડી'},
+  {name:'સંગીત',note:'સંગીત, મસ્તી અને જાદુની શરૂઆત.\nDress code: ચણિયાચોળી'},
+  {name:'લગ્ન',place:'પ્રેરણાધામ લાલગેબી આશ્રમ',note:'ત્યારબાદ બપોરે ૧૨:૦૦ વાગ્યે ભોજન'}],
+ moments:['મારી મહેંદીમાં એમનું નામ','મોગરામાં ગૂંથેલાં ગુલાબ','અમારી છેડાછેડી'],
+ venue:'પ્રેરણાધામ લાલગેબી આશ્રમ',address:'ભવનાથ તળેટી,\nજૂનાગઢ, ગુજરાત'};
+/* headings, buttons, months and days in each language */
+const WORDS={
+ en:{mantra:'॥ श्री गणेशाय नमः ॥',shubh:'शुभ विवाह',invite:'Our <i>invitation</i>',dear:'Dear family and friends,',love:'With love,',fam:'Our families',save:'Save the <i>date</i>',add:'Add to calendar',events:'The <i>celebrations</i>',moments:'Little <i>moments</i>',meet:c=>`Meet us in <i>${c}</i>`,dir:'Get directions',again:'Back to the beginning',turn:'Turn the flower',skip:'Skip opening',pill:'Our invitation',dress:'Dress code',title:'Wedding Invitation',ics:c=>c+' wedding',other:'ગુજરાતી',
+  left:'Time left until the wedding',open:'Turn the flower to open the invitation',replay:'Play the opening again',menu:'Menu',play:'Play music',pause:'Pause music',count:['Days','Hours','Minutes','Seconds'],
+  mon:['January','February','March','April','May','June','July','August','September','October','November','December'],day:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],d3:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],d2:['Su','Mo','Tu','We','Th','Fr','Sa']},
+ gu:{mantra:'॥ શ્રી ગણેશાય નમઃ ॥',shubh:'શુભ વિવાહ',invite:'અમારું <i>આમંત્રણ</i>',dear:'સ્નેહી પરિવારજનો અને મિત્રો,',love:'સ્નેહ સાથે,',fam:'અમારો પરિવાર',save:'તારીખ <i>યાદ રાખશો</i>',add:'કૅલેન્ડરમાં ઉમેરો',events:'શુભ <i>પ્રસંગો</i>',moments:'મીઠી <i>પળો</i>',meet:c=>`<i>${c}માં</i> મળીએ`,dir:'રસ્તો જુઓ',again:'ફરી શરૂઆતથી જુઓ',turn:'ફૂલ ફેરવો',skip:'આગળ વધો',pill:'અમારું આમંત્રણ',dress:'ડ્રેસ કોડ',title:'લગ્ન આમંત્રણ',ics:c=>c+' લગ્ન',other:'English',
+  left:'લગ્ન સુધીનો બાકી સમય',open:'આમંત્રણ ખોલવા માટે ફૂલ ફેરવો',replay:'શરૂઆત ફરી જુઓ',menu:'મેનૂ',play:'સંગીત વગાડો',pause:'સંગીત બંધ કરો',count:['દિવસ','કલાક','મિનિટ','સેકન્ડ'],
+  mon:['જાન્યુઆરી','ફેબ્રુઆરી','માર્ચ','એપ્રિલ','મે','જૂન','જુલાઈ','ઑગસ્ટ','સપ્ટેમ્બર','ઑક્ટોબર','નવેમ્બર','ડિસેમ્બર'],day:['રવિવાર','સોમવાર','મંગળવાર','બુધવાર','ગુરુવાર','શુક્રવાર','શનિવાર'],d3:['રવિ','સોમ','મંગળ','બુધ','ગુરુ','શુક્ર','શનિ'],d2:['ર','સો','મં','બુ','ગુ','શુ','શ']}};
 /* the words used in the video: open the page with ?demo to see them */
 const DEMO={
  people:[{name:'Tara',surname:'Mehta',rel:'Daughter of',parents:['Leena &','Anand Mehta']},{name:'Veer',surname:'Rathore',rel:'Son of',parents:['Asha &','Dev Rathore']}],
@@ -219,41 +254,57 @@ const DEMO={
  events:[{name:'Mehndi',icon:'paisley',start:'2030-11-21T11:30',place:'The Oberoi Udaivilas',note:'Henna and chaat in the garden',color:'green'},{name:'Sangeet',icon:'bells',start:'2030-11-21T19:00',place:'The Oberoi Udaivilas',note:'Our families have a dance ready for you',color:'purple'},{name:'Haldi',icon:'flower',start:'2030-11-22T09:30',place:'The Oberoi Udaivilas',note:'Breakfast and marigold showers',color:'orange'},{name:'Pheras',icon:'fire',start:'2030-11-22T17:00',place:'The Oberoi Udaivilas',note:'Seven steps, then dinner by the lake',color:'red'}],
  moments:['His name in my mehndi','Roses tucked into jasmine','Our wedding knot'],
  venue:'The Oberoi Udaivilas',address:'Haridasji Ki Magri, Mulla Talai,\nUdaipur, Rajasthan 313001',venueNote:'Please be at the mandap\nby 4.30 pm on Friday.',map:'The Oberoi Udaivilas Udaipur'};
-const D=/[?&]demo\b/.test(location.search)?DEMO:OURS;
+const demo=/[?&]demo\b/.test(location.search),BASE=demo?DEMO:OURS;
 /* ==================================================================== */
 const $=i=>document.getElementById(i),all=(s,r=document)=>[...r.querySelectorAll(s)],esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
 const phone=$('phone'),page=$('page'),wait=ms=>new Promise(r=>setTimeout(r,ms)),ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 const tween=(ms,f,e=ease)=>new Promise(r=>{let t0=0;requestAnimationFrame(function s(now){t0=t0||now;const t=Math.min(1,(now-t0)/ms);f(e(t));t<1?requestAnimationFrame(s):r()})});
-const MON=['January','February','March','April','May','June','July','August','September','October','November','December'],DAY=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
-const ymd=s=>{const[a,b,c]=s.slice(0,10).split('-').map(Number);return{y:a,m:b-1,d:c,w:new Date(a,b-1,c).getDay()}},clock=s=>{const[h,m]=s.slice(11).split(':').map(Number);return(h%12||12)+':'+String(m).padStart(2,'0')+(h<12?' am':' pm')};
-const [A,B]=D.people,W=ymd(D.date),couple=A.name+' & '+B.name;
-document.title=couple+' · Wedding Invitation';
+const ymd=s=>{const[a,b,c]=s.slice(0,10).split('-').map(Number);return{y:a,m:b-1,d:c,w:new Date(a,b-1,c).getDay()}},clock=s=>{const[h,m]=s.slice(11).split(':').map(Number),c=(h%12||12)+':'+String(m).padStart(2,'0');return lang==='gu'?(h<12?'સવારે ':h<16?'બપોરે ':h<20?'સાંજે ':'રાત્રે ')+num(c):c+(h<12?' am':' pm')};
+let lang='en',L=WORDS.en,D=BASE,couple='';const W=ymd(BASE.date),num=s=>lang==='gu'?String(s).replace(/\d/g,d=>'૦૧૨૩૪૫૬૭૮૯'[d]):String(s);
 
 /* paper grain */
 {const c=document.createElement('canvas');c.width=c.height=140;const g=c.getContext('2d'),d=g.createImageData(140,140);for(let i=0;i<d.data.length;i+=4){d.data[i]=150;d.data[i+1]=130;d.data[i+2]=120;d.data[i+3]=Math.random()*26}g.putImageData(d,0,0);document.documentElement.style.setProperty('--grain','url('+c.toDataURL()+')')}
 
 /* the jhula picture's own chain, repeated upwards to the top of the screen */
 all('.seat').forEach(e=>{for(const[x,h]of[[48,154],[706,156]])for(let n=0;n<6;n++)e.insertAdjacentHTML('beforeend',`<i style="left:${x/7.9}%;width:${36/7.9}%;height:${h/11.85}%;bottom:${100+n*h/11.85}%;background:var(--swing) ${x/7.54}% 0/${79000/36}% ${118500/h}% no-repeat"></i>`)});
-/* words */
-all('[data-n1]').forEach(e=>e.textContent=A.name);all('[data-n2]').forEach(e=>e.textContent=B.name);
-all('[data-date]').forEach(e=>e.innerHTML=`${W.d} ${MON[W.m]} ${W.y}<b>◆</b>${esc(D.city)}`);
-$('msg').textContent=D.message;const per=p=>`<div><div class="nm">${esc(p.name)}</div><small>${esc(p.surname.toUpperCase())}</small><div class="it">${esc(p.rel)}</div><p>${p.parents.map(esc).join('<br>')}</p></div>`;
-$('pair').innerHTML=per(A)+'<div class="a">&amp;</div>'+per(B);
-$('month').innerHTML=MON[W.m]+`<span>${W.y}</span>`;$('day').textContent=`${DAY[W.w]} ${W.d} ${MON[W.m]}`;
-const first=new Date(W.y,W.m,1).getDay(),last=new Date(W.y,W.m+1,0).getDate();let gh=DAY.map(d=>`<b>${d.slice(0,2)}</b>`).join('')+'<span></span>'.repeat(first);for(let d=1;d<=last;d++)gh+=`<span class="d" data-d="${d}" style="--i:${Math.floor((first+d-1)/7)}">${d}</span>`;
+/* calendar page */
+const first=new Date(W.y,W.m,1).getDay(),last=new Date(W.y,W.m+1,0).getDate();let gh='<b></b>'.repeat(7)+'<span></span>'.repeat(first);for(let d=1;d<=last;d++)gh+=`<span class="d" data-d="${d}" style="--i:${Math.floor((first+d-1)/7)}"></span>`;
 $('grid').innerHTML=`<div class="heart" id="heart"><svg viewBox="0 0 40 37"><path d="M20 34C4 23 2 15 3 10 5 2 15 1 20 9 25 1 35 2 37 10c1 5-1 13-17 24Z" fill="rgba(240,170,190,.4)" stroke="currentColor" stroke-width="1.500" stroke-linejoin="round"/></svg></div>`+gh;
 const IC={paisley:'<path d="M24 8C32 12 33 24 24 30 14 35 5 28 7 19 9 11 19 11 21 18c1 6-7 8-9 3M24 8c-5-1-8 2-8 4M9 6l1 3M15 4v3M4 11l3 1"/>',bells:'<path d="M18 5v4M11 25c2-2 1-9 3-12 2-3 6-3 8 0 2 3 1 10 3 12ZM15 25q3 5 6 0M10 13C5 13 5 18 4 24H9M26 13c5 0 5 5 6 11h-5M13 9q5-5 10 0"/>',flower:'<path d="M18 15c-5-5-3-11 0-11s5 6 0 11ZM18 21c5 5 3 11 0 11s-5-6 0-11ZM15 18c-5 5-11 3-11 0s6-5 11 0ZM21 18c5-5 11-3 11 0s-6 5-11 0Z"/><path d="M15.500 15.500C9 15 8 10 10 8s6 1 5.500 7.500ZM20.500 20.500C27 21 28 26 26 28s-6-1-5.500-7.500ZM20.500 15.500C21 9 26 8 28 10s-1 6-7.500 5.500ZM15.500 20.500C15 27 10 28 8 26s1-6 7.500-5.500Z"/>',fire:'<path d="M18 22C10 22 9 15 13 10c0 3 2 4 3 3 0-4 1-7 5-10-1 5 5 7 5 13 0 4-4 6-8 6ZM18 22c-3-2-2-6 1-8 0 3 3 4 2 8M5 24h26l-3 5H8ZM11 29v4h14v-4"/>'};
 const CO={green:['#0e7a5c','#1c6b5c'],purple:['#8e2f9e','#7a2a72'],orange:['#cf8320','#a4604a'],red:['#b3123c','#a01c48'],blue:['#1d5fa3','#274f86'],pink:['#c92572','#a81c5e']};
 const tassel='<svg viewBox="0 0 20 60" width="100%" height="100%"><path d="M10 0V40" stroke="#d9a94e"/><circle cx="10" cy="12" r="5.500" fill="#c8153f"/><path d="M10 8a4 4 0 1 1-4 4M10 10a2 2 0 1 1-2 2" stroke="#7c0626" fill="none"/><circle cx="10" cy="21" r="2" fill="#fff6e6"/><circle cx="10" cy="26" r="2" fill="#f0c765"/><circle cx="10" cy="31" r="2" fill="#fff6e6"/><path d="M10 35c-5 2-6 6-6 10h12c0-4-1-8-6-10Z" fill="#dba63c"/><circle cx="6" cy="48" r="1.400" fill="#fff6e6"/><circle cx="10" cy="49" r="1.400" fill="#fff6e6"/><circle cx="14" cy="48" r="1.400" fill="#fff6e6"/></svg>';
-$('pavs').innerHTML=D.events.map((e,i)=>{const w=ymd(e.start),t=e.time||(e.start.length>10?clock(e.start):''),c=CO[e.color]||CO.red;return`${i?`<div style="position:relative"><div class="spray bg ${i%2?'r':''}" data-s style="top:-1rem"></div></div>`:''}<div class="pav" style="--b:${c[0]};--c:${c[1]}"><div class="hole"><div class="ev"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.300" stroke-linejoin="round" stroke-linecap="round">${IC[e.icon]||IC.flower}</svg><h3 data-fit="27">${esc(e.name)}</h3><p class="when">${DAY[w.w].slice(0,3)} ${w.d} ${MON[w.m]}${t?`<b>◆</b>${esc(t)}`:''}</p>${e.place?`<p class="where">${esc(e.place)}</p>`:''}${(([n,d])=>`<p class="it note">${esc(n.trim())}</p>${d?`<p class="dress">Dress code: <b>${esc(d.trim())}</b></p>`:''}`)(e.note.split(/dress code:/i))}<a class="link" href="#" data-ics="${i}">Add to calendar</a></div><div class="blind"><i class="bg"></i></div></div><div class="frame bg"><i class="roof"></i></div><div class="tas a">${tassel}</div><div class="tas b">${tassel}</div><div class="ripple">${[[4,92],[12,70],[0,60],[46,50],[16,66],[30,44],[40,24]].map(([x,w],k)=>`<i style="left:${x}%;width:${w}%;top:${k*.62}rem;animation-delay:-${k*.7}s"></i>`).join('')}</div></div>`}).join('');
-$('moms').innerHTML=D.moments.map((m,i)=>`<section class="mom" style="overflow:visible"><div class="ring"><div class="ph" style="background-image:var(--moment${i+1})"></div><div class="seal bg"></div></div><div class="spray bg ${i%2?'r':''}"></div><p class="it cap">${esc(m)}</p></section>`).join('');
-$('city').textContent=D.city;$('pName').textContent=D.venue;$('pAddr').textContent=D.address;$('pNote').textContent=D.venueNote;$('dir').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(D.map);
+$('pavs').innerHTML=BASE.events.map((e,i)=>{const c=CO[e.color]||CO.red;return`${i?`<div style="position:relative"><div class="spray bg ${i%2?'r':''}" data-s style="top:-1rem"></div></div>`:''}<div class="pav" style="--b:${c[0]};--c:${c[1]}"><div class="hole"><div class="ev"></div><div class="blind"><i class="bg"></i></div></div><div class="frame bg"><i class="roof"></i></div><div class="tas a">${tassel}</div><div class="tas b">${tassel}</div><div class="ripple">${[[4,92],[12,70],[0,60],[46,50],[16,66],[30,44],[40,24]].map(([x,w],k)=>`<i style="left:${x}%;width:${w}%;top:${k*.62}rem;animation-delay:-${k*.7}s"></i>`).join('')}</div></div>`}).join('');
+$('moms').innerHTML=BASE.moments.map((m,i)=>`<section class="mom" style="overflow:visible"><div class="ring"><div class="ph" style="background-image:var(--moment${i+1})"></div><div class="seal bg"></div></div><div class="spray bg ${i%2?'r':''}"></div><p class="it cap"></p></section>`).join('');
+const evHTML=(e,i)=>{const w=ymd(e.start),t=e.time||(e.start.length>10?clock(e.start):'');return`<svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.300" stroke-linejoin="round" stroke-linecap="round">${IC[e.icon]||IC.flower}</svg><h3 data-fit="27">${esc(e.name)}</h3><p class="when">${L.d3[w.w]} ${num(w.d)} ${L.mon[w.m]}${t?`<b>◆</b>${esc(t)}`:''}</p>${e.place?`<p class="where">${esc(e.place)}</p>`:''}${(([n,d])=>`<p class="it note">${esc(n.trim())}</p>${d?`<p class="dress">${L.dress}: <b>${esc(d.trim())}</b></p>`:''}`)(e.note.split(/dress code:/i))}<a class="link" href="#" data-ics="${i}">${L.add}</a>`};
+let recount;
 /* live countdown to the last event (the wedding), in India time */
-{const last=D.events[D.events.length-1],at=+new Date(last.start+':00+05:30'),box=$('count'),old={};
- box.innerHTML=['Days','Hours','Minutes','Seconds'].map(n=>`<div><span><b>0</b></span><small>${n}</small></div>`).join('');const el=[...box.querySelectorAll('span')];
- const tick=()=>{const s=Math.floor((at-Date.now())/1e3);if(s<0){box.hidden=true;return}
-  [Math.floor(s/86400),Math.floor(s/3600)%24,Math.floor(s/60)%60,s%60].forEach((v,i)=>{if(old[i]===v)return;const x=i?String(v).padStart(2,'0'):String(v),o=el[i].lastElementChild;[...el[i].children].forEach(c=>c!==o&&c.remove());if(old[i]===undefined)o.textContent=x;else{o.className='out';el[i].insertAdjacentHTML('beforeend',`<b class="new">${x}</b>`)}old[i]=v});
-  setTimeout(tick,1000-Date.now()%1000+5)};tick()}
+{const last=BASE.events[BASE.events.length-1],at=+new Date(last.start+':00+05:30'),box=$('count');let old={};
+ box.innerHTML='<div><span><b></b></span><small></small></div>'.repeat(4);const el=[...box.querySelectorAll('span')];
+ const draw=()=>{const s=Math.floor((at-Date.now())/1e3);if(s<0){box.hidden=true;return false}
+  [Math.floor(s/86400),Math.floor(s/3600)%24,Math.floor(s/60)%60,s%60].forEach((v,i)=>{if(old[i]===v)return;const x=num(i?String(v).padStart(2,'0'):v),o=el[i].lastElementChild;[...el[i].children].forEach(c=>c!==o&&c.remove());if(old[i]===undefined)o.textContent=x;else{o.className='out';el[i].insertAdjacentHTML('beforeend',`<b class="new">${x}</b>`)}old[i]=v});return true},tick=()=>{if(draw())setTimeout(tick,1000-Date.now()%1000+5)};
+ recount=()=>{old={};all('small',box).forEach((e,i)=>e.textContent=L.count[i]);draw()};setTimeout(tick,0)}
+
+/* every word on the page is written here, so the language can change at any moment */
+function say(l){lang=l;L=WORDS[l];D=l==='gu'?{...BASE,...GUJ,events:BASE.events.map((e,i)=>({...e,...GUJ.events[i]}))}:BASE;const[A,B]=D.people;couple=A.name+' & '+B.name;
+ document.documentElement.lang=l;document.title=couple+' · '+L.title;$('lang').value=l;
+ all('[data-t]').forEach(e=>e.innerHTML=L[e.dataset.t]);all('[data-a]').forEach(e=>e.setAttribute('aria-label',L[e.dataset.a]));
+ all('[data-n1]').forEach(e=>e.textContent=A.name);all('[data-n2]').forEach(e=>e.textContent=B.name);
+ all('[data-date]').forEach(e=>e.innerHTML=`${num(W.d)} ${L.mon[W.m]} ${num(W.y)}<b>◆</b>${esc(D.city)}`);
+ const per=p=>{const r=`<div class="it">${esc(p.rel)}</div>`,q=`<p>${p.parents.map(esc).join('<br>')}</p>`;return`<div><div class="nm">${esc(p.name)}</div><small>${esc(p.surname.toUpperCase())}</small>${l==='gu'?q+r:r+q}</div>`};
+ $('msg').textContent=D.message;$('pair').innerHTML=per(A)+'<div class="a">&amp;</div>'+per(B);
+ $('month').innerHTML=L.mon[W.m]+`<span>${num(W.y)}</span>`;$('day').textContent=`${L.day[W.w]} ${num(W.d)} ${L.mon[W.m]}`;
+ all('b',$('grid')).forEach((e,i)=>e.textContent=L.d2[i]);all('.d',$('grid')).forEach(e=>e.textContent=num(e.dataset.d));
+ all('.ev').forEach((e,i)=>e.innerHTML=evHTML(D.events[i],i));all('.cap').forEach((e,i)=>e.textContent=D.moments[i]);
+ $('meet').innerHTML=L.meet(esc(D.city));$('pName').textContent=D.venue;$('pAddr').textContent=D.address;$('pNote').textContent=D.venueNote;$('dir').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(BASE.map);
+ const strip=s=>s.replace(/<[^>]+>/g,'');$('sheet').innerHTML=[['invite',L.invite],['save',L.save],['events',L.events],['moments',L.moments],['place',L.meet(esc(D.city))],['end',L.again]].map(([i,t])=>`<button data-go="${i}">${strip(t)}</button>`).join('')+(demo?'':`<button class="tongue" data-lang="${l==='gu'?'en':'gu'}" lang="${l==='gu'?'en':'gu'}">${L.other}</button>`);
+ recount()}
+/* English unless the guest chose Gujarati before, or the link ends in ?lang=gu */
+{let l=(location.search.match(/[?&]lang=(en|gu)\b/)||[])[1];try{l=l||localStorage.getItem('lang')}catch(e){}say(!demo&&l==='gu'?'gu':'en');$('lang').hidden=demo}
+/* keep the guest at the same place on the page while the words change */
+async function speak(l){if(l===lang)return;const mid=phone.getBoundingClientRect().top+phone.clientHeight*.4,at=all('#page>section,.pav,.mom').filter(e=>{const r=e.getBoundingClientRect();return r.top<=mid&&r.bottom>mid}).pop(),y=at?at.getBoundingClientRect().top:0;
+ say(l);try{localStorage.setItem('lang',l)}catch(e){}$('music').setAttribute('aria-label',song.paused?L.play:L.pause);
+ const settle=()=>{fit();roll(par.dataset.done?1:0);if(at&&page.scrollTop>0)page.scrollTop+=at.getBoundingClientRect().top-y};settle();await document.fonts.ready;settle()}
+$('lang').onchange=e=>speak(e.target.value);
 
 /* shrink long names until they fit */
 function fit(){const rem=parseFloat(getComputedStyle(document.documentElement).fontSize);phone.classList.toggle('short',phone.clientHeight<rem*76);
@@ -284,7 +335,7 @@ async function open_(){if(opened)return;opened=true;const me=++run;op.classList.
 function done(me){phone.classList.add('shown');show('skip',false);setTimeout(()=>{if(me!==run)return;blow++;op.style.display='none';phone.classList.add('open');chrome_()},1500)}
 function skip(){if(!opened)play(true);opened=true;const me=++run;blow++;op.style.display='none';phone.classList.add('shown','open');show('skip',false);chrome_(me)}
 function reset(){run++;opened=false;page.scrollTo({top:0,behavior:'instant'});phone.classList.remove('shown','open');op.style.display='';op.classList.add('idle');fs.style.animation='';dL.style.visibility=dR.style.visibility='';doors(0);blow++;turn(0);$('coverText').classList.remove('gone');show('skip',true);chrome_()}
-function chrome_(){const o=phone.classList.contains('open'),top=page.scrollTop<phone.clientHeight*.35;show('music',o);show('pill',o&&top);show('replay',o&&top);show('menuBtn',o&&!top);if(top||!o)show('sheet',false)}
+function chrome_(){const o=phone.classList.contains('open'),top=page.scrollTop<phone.clientHeight*.35;show('music',o);show('pill',o&&top);show('replay',o&&top);show('lang',top||!o);show('menuBtn',o&&!top);if(top||!o)show('sheet',false)}
 page.addEventListener('scroll',chrome_,{passive:true});
 {let prev=null,moved=0;const an=e=>{const r=fl.getBoundingClientRect();return Math.atan2(e.clientY-r.top-r.height/2,e.clientX-r.left-r.width/2)*180/Math.PI};
  fl.addEventListener('pointerdown',e=>{if(opened)return;fl.setPointerCapture(e.pointerId);prev=an(e);moved=0;op.classList.remove('idle')});
@@ -292,8 +343,7 @@ page.addEventListener('scroll',chrome_,{passive:true});
  const up=()=>{if(prev===null)return;prev=null;if(opened)return;if(moved<8||ang>60)open_();else{const a=ang;tween(400,t=>{if(!opened)turn(a*(1-t))}).then(()=>{if(!opened)op.classList.add('idle')})}};fl.addEventListener('pointerup',up);fl.addEventListener('pointercancel',up);fl.addEventListener('click',()=>{if(!opened&&prev===null)open_()})}
 $('skip').onclick=skip;$('replay').onclick=reset;$('again').onclick=reset;
 const go=id=>page.scrollTo({top:$(id).offsetTop,behavior:'smooth'});$('pill').onclick=()=>go('invite');
-$('sheet').innerHTML=[['invite','Our invitation'],['save','Save the date'],['events','The celebrations'],['moments','Little moments'],['place','Meet us in '+D.city],['end','Back to the beginning']].map(([i,t])=>`<button data-go="${i}">${esc(t)}</button>`).join('');
-$('menuBtn').onclick=e=>{const v=$('sheet').classList.contains('hide');show('sheet',v);$('menuBtn').setAttribute('aria-expanded',v)};$('sheet').onclick=e=>{const b=e.target.closest('button');if(!b)return;show('sheet',false);b.dataset.go==='end'?reset():go(b.dataset.go)};page.addEventListener('pointerdown',()=>show('sheet',false));
+$('menuBtn').onclick=e=>{const v=$('sheet').classList.contains('hide');show('sheet',v);$('menuBtn').setAttribute('aria-expanded',v)};$('sheet').onclick=e=>{const b=e.target.closest('button');if(!b)return;show('sheet',false);if(b.dataset.lang)return speak(b.dataset.lang);b.dataset.go==='end'?reset():go(b.dataset.go)};page.addEventListener('pointerdown',()=>show('sheet',false));
 
 /* ---------- things that happen as you scroll ---------- */
 const see=(els,th,f,once=true)=>{const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){f(e.target);if(once)o.unobserve(e.target)}}),{root:page,threshold:th});els.forEach(e=>o.observe(e))};
@@ -316,13 +366,13 @@ see([$('grid')],.6,async()=>{$('cal').classList.add('go');const rows=Math.ceil((
 
 /* add to calendar */
 document.addEventListener('click',e=>{const a=e.target.closest('[data-ics]');if(!a)return;e.preventDefault();const p=n=>String(n).padStart(2,'0'),st=d=>d.getUTCFullYear()+p(d.getUTCMonth()+1)+p(d.getUTCDate())+'T'+p(d.getUTCHours())+p(d.getUTCMinutes())+'00Z',tx=s=>s.replace(/[\\;,]/g,'\\$&').replace(/\n/g,' ');
- const list=a.dataset.ics==='all'?[{name:couple+' wedding',start:D.date,place:D.venue}]:[{...D.events[a.dataset.ics],name:D.events[a.dataset.ics].name+' · '+couple}];
+ const list=a.dataset.ics==='all'?[{name:L.ics(couple),start:D.date,place:D.venue}]:[{...D.events[a.dataset.ics],name:D.events[a.dataset.ics].name+' · '+couple}];
  const v=list.map((x,i)=>{let t;if(x.start.length>10){const s=new Date(x.start+':00+05:30');t=`DTSTART:${st(s)}\r\nDTEND:${st(new Date(+s+72e5))}`}else{const w=ymd(x.start),n=new Date(w.y,w.m,w.d+1);t=`DTSTART;VALUE=DATE:${x.start.replace(/-/g,'')}\r\nDTEND;VALUE=DATE:${n.getFullYear()}${p(n.getMonth()+1)}${p(n.getDate())}`}return`BEGIN:VEVENT\r\nUID:${x.start}-${a.dataset.ics}@wedding-invite\r\nDTSTAMP:${st(new Date())}\r\n${t}\r\nSUMMARY:${tx(x.name)}\r\nLOCATION:${tx((x.place?x.place+', ':'')+D.city)}\r\nEND:VEVENT`}).join('\r\n');
  const u=URL.createObjectURL(new Blob([`BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//wedding-invite//EN\r\n${v}\r\nEND:VCALENDAR\r\n`],{type:'text/calendar'})),l=document.createElement('a');l.href=u;l.download='wedding.ics';l.click();setTimeout(()=>URL.revokeObjectURL(u),5e3)});
 
 addEventListener('keydown',e=>{if(e.key==='Escape')show('sheet',false)});
 /* song */
-const song=$('song');async function play(on){try{on?await song.play():song.pause()}catch(e){on=false}$('music').classList.toggle('on',!song.paused);$('music').setAttribute('aria-pressed',!song.paused);$('music').setAttribute('aria-label',song.paused?'Play music':'Pause music')}$('music').onclick=()=>play(song.paused);
+const song=$('song');async function play(on){try{on?await song.play():song.pause()}catch(e){on=false}$('music').classList.toggle('on',!song.paused);$('music').setAttribute('aria-pressed',!song.paused);$('music').setAttribute('aria-label',song.paused?L.play:L.pause)}$('music').onclick=()=>play(song.paused);
 document.addEventListener('visibilitychange',()=>{if(document.hidden){song.dataset.was=song.paused?'':'1';song.pause()}else if(song.dataset.was)play(true)});
 </script>
 </body>
