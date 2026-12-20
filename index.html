@@ -47,11 +47,11 @@ h2 i{font-family:var(--script);font-style:normal;color:var(--wine);font-size:1.1
 .scene{position:absolute;bottom:0;left:50%;width:max(100%,calc(var(--ph)*.46209));aspect-ratio:390/844;translate:-50% 0}
 .scene i{position:absolute;display:block;background-size:100% 100%;background-repeat:no-repeat}
 .scene .back{inset:0;background-image:var(--scene)}.scene .front{inset:0;background-image:var(--front)}
-.jhula{position:absolute;inset:0;transform-origin:51.03% 0;animation:tilt 1.75s cubic-bezier(.364,0,.636,1) infinite alternate,near .875s cubic-bezier(.364,0,.636,1) infinite alternate;will-change:rotate,scale}
+.jhula{position:absolute;inset:0;transform-origin:51.03% 0;animation:tilt 1.75s cubic-bezier(.364,0,.636,1) -1.46s infinite alternate,near .875s cubic-bezier(.364,0,.636,1) infinite alternate;will-change:rotate,scale}
 .jhula .seat{left:0;width:100%;top:-6.635%;height:94.787%;background-image:var(--swing)}
 .jhula .pair{left:11.795%;width:82.051%;top:50.711%;height:48.578%;background-image:var(--couple)}
 /* measured from the reel: the jhula comes nearer at both ends of a 3.5s swing and tilts a third of a degree */
-@keyframes tilt{from{rotate:-.33deg}to{rotate:.33deg}}@keyframes near{from{scale:1.0145}to{scale:.9855}}
+@keyframes tilt{from{rotate:-.29deg}to{rotate:.29deg}}@keyframes near{from{scale:1.014}to{scale:.986}}
 #hero.away .jhula{animation-play-state:paused}
 #hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5rem;background:linear-gradient(transparent,#f5f1ee);opacity:.0}
 .heroText{position:absolute;left:0;right:0;top:7.2%;text-align:center}
