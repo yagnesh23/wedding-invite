@@ -48,7 +48,7 @@ h2 i{font-family:var(--script);font-style:normal;color:var(--wine);font-size:1.1
 .logo{width:9rem;height:9rem;object-fit:contain;display:block;margin:0 auto;mix-blend-mode:multiply}
 .mantra{font:1.55rem/1.3 'Tiro Devanagari Hindi',serif;color:#5d3346;margin-top:1.1rem}
 .names{width:30rem;margin:1.6rem auto 0;line-height:.98;white-space:nowrap}
-.n1{font-size:6.4rem;color:#2f4347}.amp{font-family:var(--script);color:var(--wine);font-size:2.6rem;margin-left:.9rem}.n2{display:block;font-family:var(--script);font-size:6.7rem;color:var(--wine);margin:-.4rem 0 0 4.6rem;line-height:1.1}
+.n1{font-family:var(--script);font-size:6.7rem;color:var(--wine);line-height:1.1}.amp{font-family:var(--script);color:var(--wine);font-size:2.6rem;margin-left:.9rem}.n2{display:block;font-family:var(--script);font-size:6.7rem;color:var(--wine);margin:.3rem 0 0 4.6rem;line-height:1.1}
 .date{font-size:1.85rem;color:#4b5356;margin-top:1.6rem;white-space:nowrap}.date b{font-weight:400;color:var(--wine);font-size:.7em;margin:0 .9rem;position:relative;top:-.15em}
 .heroText>*{opacity:0;filter:blur(.6rem);transform:translateY(.8rem);transition:opacity 1s ease,filter 1s ease,transform 1.1s ease}
 .shown .heroText>*{opacity:1;filter:none;transform:none}.shown .heroText>:nth-child(2){transition-delay:.12s}.shown .heroText>:nth-child(3){transition-delay:.4s}.shown .heroText>:nth-child(4){transition-delay:.75s}
@@ -70,7 +70,7 @@ h2 i{font-family:var(--script);font-style:normal;color:var(--wine);font-size:1.1
 .coverText .top{position:absolute;left:0;right:0;top:7.4rem}.coverText .logo{width:8.6rem;height:8.6rem}.coverText .one{margin-top:1rem}
 .shubh{font:2rem/1.3 'Tiro Devanagari Hindi',serif;color:#8b2c55;display:flex;justify-content:center;align-items:center;gap:1.1rem;margin-top:.6rem}.shubh::before,.shubh::after{content:"";width:3rem;height:.1rem;background:#c9a0ad}
 .one{width:29rem;margin:1.9rem auto 0;white-space:nowrap;line-height:1.1;display:flex;justify-content:center;align-items:baseline}
-.one .n1{font-size:6.6rem}.one .amp{margin:0 .5rem 0 .6rem;font-size:2.8rem;position:relative;top:-.6rem}.one .n2{display:inline;margin:0;font-size:6.7rem}
+.one .n1{font-size:6.7rem}.one .amp{margin:0 .5rem 0 .6rem;font-size:2.8rem;position:relative;top:-.6rem}.one .n2{display:inline;margin:0;font-size:6.7rem}
 .coverText .date{margin-top:1.4rem}
 .hint{position:absolute;left:0;right:0;top:calc(var(--cy) + 7.6rem);font-size:2.1rem;color:#6d6763}
 .arrow{position:absolute;left:15.6rem;top:calc(var(--cy) - 7.6rem);width:7rem;height:3rem;color:#a08a6c;animation:arrow 3.4s ease-in-out infinite}@keyframes arrow{0%,50%,100%{opacity:.55;transform:none}70%{opacity:1;transform:translateX(.6rem)}}
@@ -85,7 +85,7 @@ h2 i{font-family:var(--script);font-style:normal;color:var(--wine);font-size:1.1
 .heroText{top:4.2%}.mantra{margin-top:.6rem}.names{margin-top:1rem}.heroText .date{margin-top:.8rem}
 /* shorter screens: tighter cover, names on one line above the couple */
 #phone.short{--cy:54.5%}.short .coverText .top{top:5.5rem}.short .coverText .shubh{margin-top:.2rem}.short .coverText .logo{width:6.6rem;height:6.6rem}.short .coverText .one{margin-top:.4rem}.short .coverText .date{margin-top:.4rem}
-.short .heroText{top:3.2%}.short .heroText .logo{width:6.4rem;height:6.4rem}.short .mantra{margin-top:.5rem;font-size:1.4rem}.short .names{display:flex;justify-content:center;align-items:baseline;margin-top:.6rem;line-height:1.1}.short .names .n1{font-size:5.2rem}.short .names .n2{display:inline;margin:0;font-size:5.3rem}.short .names .amp{margin:0 .5rem 0 .6rem}.short .heroText .date{margin-top:.5rem;font-size:1.7rem}
+.short .heroText{top:3.2%}.short .heroText .logo{width:6.4rem;height:6.4rem}.short .mantra{margin-top:.5rem;font-size:1.4rem}.short .names{display:flex;justify-content:center;align-items:baseline;margin-top:.6rem;line-height:1.1}.short .names .n1{font-size:5.3rem}.short .names .n2{display:inline;margin:0;font-size:5.3rem}.short .names .amp{margin:0 .5rem 0 .6rem}.short .heroText .date{margin-top:.5rem;font-size:1.7rem}
 
 /* invitation scroll */
 #invite{background:linear-gradient(#f5f1ee,#f6f1ec 70%,#f4ecd9);padding:9.5rem 0 7rem}
@@ -151,7 +151,7 @@ h2 i{font-family:var(--script);font-style:normal;color:var(--wine);font-size:1.1
 #end{background:linear-gradient(#f1cfd3,#f5e2d6 30%,#f3f0da 60%);height:70rem;text-align:center}
 #end .floor{position:absolute;left:0;right:0;bottom:0;height:37rem;background-image:var(--cover-bot);-webkit-mask:linear-gradient(transparent,rgba(0,0,0,.82) 45%);mask:linear-gradient(transparent,rgba(0,0,0,.82) 45%)}
 #end .br{width:7rem;height:7rem;margin:6rem auto 2.4rem;background-image:var(--brooch);animation:spin 26s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
-#end .it{font-size:2.3rem}#end .one{margin-top:1.4rem}#end .n1{font-size:4.6rem}#end .n2{font-size:4.7rem}#end .amp{font-size:2.4rem}#end .link{margin-top:2.4rem}
+#end .it{font-size:2.3rem}#end .one{margin-top:1.4rem}#end .n1{font-size:4.7rem}#end .n2{font-size:4.7rem}#end .amp{font-size:2.4rem}#end .link{margin-top:2.4rem}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
 </style>
 </head>
@@ -166,7 +166,7 @@ h2 i{font-family:var(--script);font-style:normal;color:var(--wine);font-size:1.1
   <section id="events"><div class="spray bg" data-s style="top:1rem"></div><h2 data-r>The <i>celebrations</i></h2><div id="pavs"></div></section>
   <section id="moments" class="grain"><h2 data-r>Little <i>moments</i></h2><div id="moms"></div></section>
   <section id="place" class="grain"><div class="spray r bg" data-s style="top:1rem"></div><h2 data-r>Meet us in <i id="city"></i></h2><div class="paint bg" id="paint"></div><h3 data-r id="pName"></h3><p class="it" data-r style="--d:.15s" id="pAddr"></p><p data-r style="--d:.3s" id="pNote"></p><p data-r style="--d:.45s;margin-top:1.600rem"><a class="link" id="dir" target="_blank" rel="noopener">Get directions</a></p></section>
-  <section id="reply" class="grain"><div class="spray bg" data-s style="top:.5rem"></div><h2 data-r>Your <i>reply</i></h2><p data-r style="--d:.15s">We can’t wait to celebrate with you. Please let us know if you are coming.</p><div data-r style="--d:.3s"><a class="wa" id="wa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3.5 20.5 4.8 16A9 9 0 1 1 8.200 19.300Z"/><path d="M9.200 7.800c-1.700 1.200-.6 4 1.300 5.900s4.700 3 5.900 1.300l-2.200-1.700-1.200.8c-1-.4-2.300-1.700-2.700-2.700l.8-1.200Z" fill="currentColor" stroke="none"/></svg>Reply on WhatsApp</a></div></section>
+  <section id="reply" class="grain"><div class="spray bg" data-s style="top:.5rem"></div><h2 data-r>Your <i>Reply</i></h2><p data-r style="--d:.15s">We can’t wait to celebrate with you. Please let us know if you are coming.</p><div data-r style="--d:.3s"><a class="wa" id="wa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3.5 20.5 4.8 16A9 9 0 1 1 8.200 19.300Z"/><path d="M9.200 7.800c-1.700 1.200-.6 4 1.300 5.900s4.700 3 5.900 1.300l-2.200-1.700-1.200.8c-1-.4-2.300-1.700-2.700-2.700l.8-1.200Z" fill="currentColor" stroke="none"/></svg>Reply on WhatsApp</a></div></section>
   <section id="end"><div class="spray r bg" data-s style="top:4rem"></div><div class="floor bg"></div><div style="position:relative"><div class="br bg"></div><p class="it" data-r id="bye"></p><p class="one" data-r style="--d:.25s"><span class="n1" data-n1></span><span class="amp">&amp;</span><span class="n2" data-n2></span></p><button class="link" data-r style="--d:.5s" id="again">Back to the beginning</button></div></section>
  </div>
  <div id="opening" class="idle"><div class="garlands" id="garlands"></div>
@@ -271,7 +271,7 @@ page.addEventListener('scroll',chrome_,{passive:true});
  const up=()=>{if(prev===null)return;prev=null;if(opened)return;if(moved<8||ang>60)open_();else{const a=ang;tween(400,t=>{if(!opened)turn(a*(1-t))}).then(()=>{if(!opened)op.classList.add('idle')})}};fl.addEventListener('pointerup',up);fl.addEventListener('pointercancel',up);fl.addEventListener('click',()=>{if(!opened&&prev===null)open_()})}
 $('skip').onclick=skip;$('replay').onclick=reset;$('again').onclick=reset;
 const go=id=>page.scrollTo({top:$(id).offsetTop,behavior:'smooth'});$('pill').onclick=()=>go('invite');
-$('sheet').innerHTML=[['invite','Our invitation'],['save','Save the date'],['events','The celebrations'],['moments','Little moments'],['place','Meet us in '+D.city],...(D.whatsapp?[['reply','Your reply']]:[]),['end','Back to the beginning']].map(([i,t])=>`<button data-go="${i}">${esc(t)}</button>`).join('');
+$('sheet').innerHTML=[['invite','Our invitation'],['save','Save the date'],['events','The celebrations'],['moments','Little moments'],['place','Meet us in '+D.city],...(D.whatsapp?[['reply','Your Reply']]:[]),['end','Back to the beginning']].map(([i,t])=>`<button data-go="${i}">${esc(t)}</button>`).join('');
 $('menuBtn').onclick=e=>{const v=$('sheet').classList.contains('hide');show('sheet',v);$('menuBtn').setAttribute('aria-expanded',v)};$('sheet').onclick=e=>{const b=e.target.closest('button');if(!b)return;show('sheet',false);b.dataset.go==='end'?reset():go(b.dataset.go)};page.addEventListener('pointerdown',()=>show('sheet',false));
 
 /* ---------- things that happen as you scroll ---------- */
